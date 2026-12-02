@@ -72,6 +72,30 @@ def test_a_tag_the_state_does_not_know_stays_and_is_reported():
     assert restoration.unknown == ["Contatto_3", "Nominativo_9"]
 
 
+def test_unknown_lettered_tags_are_reported_for_standard_and_custom_prefixes():
+    state = {"people": [{"name": "Ada Malaspina", "placeholder": "Nominativo_A"},
+                        {"name": "Marta Zappacosta", "placeholder": "Parte_A"}]}
+    draft = r"Nominativo_A e Nominativo\_B; Parte_A, Parte_AA e parte_b."
+    text, result = restore(draft, saved(state))
+    assert text == r"Ada Malaspina e Nominativo\_B; Marta Zappacosta, Parte_AA e parte_b."
+    assert result.restored == {"Nominativo_A": 1, "Parte_A": 1}
+    assert result.unknown == ["Nominativo_B", "Parte_AA", "parte_b"]
+
+
+@pytest.mark.parametrize("other", [
+    {"people": [{"name": "Marta Zappacosta", "placeholder": "parte_1"}]},
+    {"data": [{"value": "test@example.test", "placeholder": "parte_1"}]},
+    {"occurrences": [{"action": "redact", "anchor": {"quote": "Aurora"},
+                       "placeholder": "parte_1"}]},
+])
+def test_case_insensitive_placeholder_collisions_are_rejected(other):
+    state = {"people": [{"name": "Ada Malaspina", "placeholder": "Parte_1"}]}
+    for collection, rows in other.items():
+        state.setdefault(collection, []).extend(rows)
+    with pytest.raises(ValueError, match="(?i)ambiguous.*placeholder"):
+        restore("PARTE_1", state)
+
+
 def test_a_passage_redacted_on_its_own_comes_back_as_its_quote():
     note = "Il progetto Aurora parte. Evento pubblico: Aurora."
     state = {"occurrences": [{"action": "redact",

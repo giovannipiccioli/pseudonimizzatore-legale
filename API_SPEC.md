@@ -139,6 +139,7 @@ restoration.unknown    # []
 
 - A person comes back as one spelling, whichever form the source used: the row's `name`, or its first alias that is not in capitals when the name came from a heading. A datum comes back as its `value`, and a passage redacted on its own as its quote.
 - Tags are read as whole words, in any letter case and with the `\_` Markdown writers use for an underscore. A tag in capitals gets its original in capitals. Grammar written around a tag is left alone.
-- A tag-shaped word the state does not know, such as an invented `Nominativo_9`, stays in place and is listed in `unknown`.
+- A tag-shaped word the state does not know, such as an invented `Nominativo_9` or `Nominativo_B`, stays in place and is listed in `unknown`. For custom numbered or lettered tags, the known tag supplies the prefix to check.
+- For restoration, placeholders must be distinct ignoring case. `restore` rejects a state containing both `Parte_1` and `parte_1`, because it cannot reliably identify which original a different capitalization refers to.
 
 Restore each text with the state of the document whose tags it uses. Passing one document's `people` and `data` as the next document's state gives both documents the same tags, and the latest state then restores either. Whoever holds the state can restore every tag, so the rule above about storing it applies with full force.

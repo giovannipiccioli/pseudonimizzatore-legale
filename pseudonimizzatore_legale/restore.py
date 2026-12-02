@@ -97,12 +97,18 @@ def restore(text: str, state: dict) -> tuple[str, Restoration]:
     'Mario Rossi (RSSMRA80A01H501U) ha ragione.'
     """
     originals = _originals(state)
-    folded = {tag.casefold(): tag for tag in originals}
+    folded = {}
+    for tag in originals:
+        key = tag.casefold()
+        if key in folded:
+            raise ValueError(f"ambiguous placeholders differ only by case: {folded[key]!r}, {tag!r}")
+        folded[key] = tag
     prefixes = set(RESERVED)
-    prefixes.update(re.sub(r"_\d+$", "", tag) for tag in originals if re.search(r"_\d+$", tag))
+    prefixes.update(re.sub(r"_(?:\d+|[A-Za-z]+)$", "", tag) for tag in originals
+                    if re.search(r"_(?:\d+|[A-Za-z]+)$", tag))
     shapes = [_spelled(tag) for tag in sorted(originals, key=len, reverse=True)]
     shapes.append("(?:" + "|".join(_spelled(p) for p in sorted(prefixes, key=len, reverse=True))
-                  + r")\\?_\d+")
+                  + r")\\?_(?:\d+|[A-Za-z]+)")
     pattern = re.compile(_BEFORE + "(?:" + "|".join(shapes) + ")" + _AFTER, re.IGNORECASE)
 
     restored: Counter = Counter()
