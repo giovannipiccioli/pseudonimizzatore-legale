@@ -171,7 +171,8 @@ class ReviewState:
         for key, row in self.people.items():
             inferred = roles.get(key)
             row.setdefault("role", inferred if inferred in ROLE_PREFIXES else "persona")
-            row.setdefault("action", "keep" if row["role"] in config.keep_roles else "redact")
+            keep = not config.redact_people or row["role"] in config.keep_roles
+            row.setdefault("action", "keep" if keep else "redact")
         detected_types = {}
         for candidate in candidates:
             if candidate.mention.kind != "PERSON":
@@ -179,7 +180,10 @@ class ReviewState:
                 detected_types.setdefault(key, (candidate.label or candidate.mention.role).casefold())
         for key, row in self.data.items():
             row.setdefault("type", detected_types.get(key, "dato"))
-            row.setdefault("action", "redact")
+            keep = not config.redact_other_data and row["type"] not in (
+                "società", "associazione", "consorzio", "banca", "ditta",
+            )
+            row.setdefault("action", "keep" if keep else "redact")
 
     def changed_rules(self, baseline):
         """Select changes to matching on the discovery revision. IDs and tags

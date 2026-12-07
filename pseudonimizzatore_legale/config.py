@@ -42,6 +42,10 @@ class Config:
         ``False`` (the default) tags every person ``Nominativo_N``. ``True`` names the
         detected role instead: ``Ricorrente_N``, ``Resistente_N``, ``Difensore_N``.
         Detection is identical either way, and the report keeps the role.
+    redact_people, redact_other_data
+        Replace detected person names and other personal data respectively. Both
+        default to True. Companies have their own policy. Explicit review choices
+        can override either setting.
     keep_roles
         Person roles whose full names may stay visible. Empty by default. Use
         ``("giudice",)`` for published judgments. Explicit per-person decisions
@@ -127,6 +131,8 @@ class Config:
     ner_threshold: float = 0.60
     ner_device: str | None = None
     verify: bool = True
+    redact_people: bool = True
+    redact_other_data: bool = True
 
     def __post_init__(self) -> None:
         roles = (self.keep_roles,) if isinstance(self.keep_roles, str) else self.keep_roles

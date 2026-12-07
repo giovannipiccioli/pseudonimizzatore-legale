@@ -154,6 +154,8 @@ def verify(
     replacements: int = 0,
     warnings: Iterable[str] = (),
     dismissed_spans: Iterable[tuple[int, int]] = (),
+    redact_people: bool = True,
+    redact_other_data: bool = True,
 ) -> Verification:
     """Return residual findings in output coordinates without modifying ``output``."""
     protected = tuple(protected_spans)
@@ -162,6 +164,10 @@ def verify(
 
     def add(start: int, end: int, kind: str, source: str, reason: str) -> None:
         if (start, end) in dismissed:
+            return
+        if kind == "PERSON" and not redact_people and source != "verification:alias":
+            return
+        if source == "verification:structured" and not redact_other_data:
             return
         # Only a person finding wholly inside an accepted public-role span is exempt.
         # Structured PII must never be hidden by partial overlap with a kept case id.
@@ -269,7 +275,7 @@ def verify(
 
     words = output.count(" ") + 1
     pre_anonymized = len(_ALREADY_ANONYMIZED.findall(output)) >= 3
-    if words > 300 and replacements == 0 and not pre_anonymized:
+    if (redact_people or redact_other_data) and words > 300 and replacements == 0 and not pre_anonymized:
         findings[(0, 0, "DOCUMENT")] = ResidualFinding(
             start=0,
             end=0,

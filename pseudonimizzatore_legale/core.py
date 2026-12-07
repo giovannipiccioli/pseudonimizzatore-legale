@@ -817,6 +817,8 @@ def render(analysis: Analysis) -> tuple[str, Report]:
             expected_aliases=analysis.expected_aliases,
             replacements=len(replacement_spans),
             warnings=analysis.warnings,
+            redact_people=analysis.config.redact_people,
+            redact_other_data=analysis.config.redact_other_data,
             dismissed_spans={span for start, end in acknowledged
                              if (span := _output_span(start, end, analysis.decisions)) is not None},
         )

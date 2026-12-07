@@ -40,6 +40,12 @@ def apply_person_policy(candidates: list[Candidate], people: dict[tuple, dict],
     proposed = []
     for candidate in candidates:
         mention = candidate.mention
+        if mention.kind == "PERSON" and not config.redact_people:
+            person = people.get(person_key(candidate.value or mention.text), {})
+            if person.get("action") != "redact":
+                proposed.append(replace(candidate, protection="category",
+                                        reason="person names kept by policy"))
+                continue
         if (mention.kind == "PERSON" and candidate.value and mention.source != "alias:ambiguous"
                 and "conflict:judicial_role" not in mention.source):
             person = people.get(person_key(candidate.value), {})
@@ -117,7 +123,11 @@ def resolve(candidates: list[Candidate], length: int, config, *,
             continue
         taken[mention.start:mention.end] = b"\x01" * (mention.end - mention.start)
 
-        keep = candidate.protection is not None
+        keep_other_data = (
+            not config.redact_other_data and candidate.priority < PRI_USER
+            and mention.kind not in ("PERSON", "ORGANIZATION", "CASE_NUMBER")
+        )
+        keep = candidate.protection is not None or keep_other_data
         accepted.append(
             Decision(
                 start=mention.start,
@@ -126,8 +136,10 @@ def resolve(candidates: list[Candidate], length: int, config, *,
                 kind=mention.kind,
                 source=mention.source,
                 action="keep" if keep else "redact",
-                reason=candidate.reason or (
-                    f"protected {candidate.protection}" if keep else "detector match"
+                reason="other personal data kept by policy" if keep_other_data else (
+                    candidate.reason or (
+                        f"protected {candidate.protection}" if keep else "detector match"
+                    )
                 ),
                 role=mention.role,
                 entity_id=candidate.entity_id,
