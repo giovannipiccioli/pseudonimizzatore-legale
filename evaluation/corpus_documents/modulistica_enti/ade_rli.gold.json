@@ -1,0 +1,66 @@
+{
+  "source": "https://www.agenziaentrate.gov.it/portale/documents/20143/267587/RLI_modello.pdf",
+  "source_sha256": "d969f0c89a0bae27486d56689191273c77e89205b41d640a4c23bc91051515ea",
+  "source_extracted_characters": 12422,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: RLI: registrazione locazioni. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Requester and legal representative populated in the source field order.",
+  "config": {},
+  "must_remove": [
+    "Bracchetti Ottavio",
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "Sannino Iolanda",
+    "Sannino",
+    "Iolanda",
+    "SNNLND67R70L259D"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Bracchetti Ottavio",
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "rappresentante",
+      "values": [
+        "Sannino Iolanda",
+        "Sannino",
+        "Iolanda"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "rappresentante",
+      "values": [
+        "SNNLND67R70L259D"
+      ]
+    }
+  ],
+  "shapes": {
+    "Bracchetti Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "Sannino Iolanda": "split-name",
+    "Sannino": "split-name",
+    "Iolanda": "split-name",
+    "SNNLND67R70L259D": "cf"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate",
+    "D.P.R."
+  ]
+}

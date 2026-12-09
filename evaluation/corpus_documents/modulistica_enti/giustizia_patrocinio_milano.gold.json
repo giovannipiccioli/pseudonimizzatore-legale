@@ -1,0 +1,83 @@
+{
+  "source": "https://ca-milano.giustizia.it/resources/cms/documents/Istanza_di_ammissione_al_patrocinio_a_spese_dello_Stato.pdf",
+  "source_sha256": "6a81c59ede562e30db0d9892d1a282be833ab72023e627d1d151ff89de9e4d0c",
+  "source_extracted_characters": 4577,
+  "family": "modulistica_enti",
+  "note": "Corte di Appello di Milano: Istanza patrocinio a spese dello Stato sorveglianza. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Fields of applicant in legal-aid form populated; other family and representative slots stay blank.",
+  "config": {},
+  "must_remove": [
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "12/05/1968",
+    "Lugo",
+    "via Emilia Ponente 214",
+    "051 2961847",
+    "ottavio.bracchetti@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "12/05/1968"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Lugo"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "via Emilia Ponente 214"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "051 2961847"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "12/05/1968": "birth-date",
+    "Lugo": "birthplace",
+    "via Emilia Ponente 214": "address",
+    "051 2961847": "phone",
+    "ottavio.bracchetti@example.test": "email"
+  },
+  "must_keep": [
+    "D.P.R."
+  ]
+}

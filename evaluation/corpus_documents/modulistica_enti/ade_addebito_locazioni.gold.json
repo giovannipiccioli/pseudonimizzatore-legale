@@ -1,0 +1,68 @@
+{
+  "source": "https://www.agenziaentrate.gov.it/portale/documents/20143/267587/Modello+richiesta+addebito_richiesta+addebito.pdf/7d714f82-2d5e-88a4-c06e-7372473d74bb",
+  "source_sha256": "9b4ea2630e97f1110227b8cb4e28116eab2cac796a8ef54447e088c4361c1ab8",
+  "source_extracted_characters": 4801,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: Richiesta addebito per locazioni. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. ",
+  "config": {},
+  "must_remove": [
+    "Bracchetti Ottavio",
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "12/05/1968",
+    "Lugo",
+    "IT92R0306903496100000004127"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Bracchetti Ottavio",
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "12/05/1968"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Lugo"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "IT92R0306903496100000004127"
+      ]
+    }
+  ],
+  "shapes": {
+    "Bracchetti Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "12/05/1968": "birth-date",
+    "Lugo": "birthplace",
+    "IT92R0306903496100000004127": "iban"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "source": "https://telematici.agenziaentrate.gov.it/pdf/Modello_richiesta_accreditamento.pdf",
+  "source_sha256": "52b1ba896787682f95588ba2b47daeae3c7b31181e4c1b8d6c7fe959d35aa3a9",
+  "source_extracted_characters": 7079,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: Accredito rimborsi su conto; modello storico. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical bank-account request; the source also contains an illustrative IBAN structure.",
+  "config": {},
+  "must_remove": [
+    "Sannino Iolanda",
+    "Sannino",
+    "Iolanda",
+    "SNNLND67R70L259D",
+    "30/10/1967",
+    "Torre del Greco",
+    "IT41J0300203280194752836471"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Sannino Iolanda",
+        "Sannino",
+        "Iolanda"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SNNLND67R70L259D"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "30/10/1967"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Torre del Greco"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "IT41J0300203280194752836471"
+      ]
+    }
+  ],
+  "shapes": {
+    "Sannino Iolanda": "split-name",
+    "Sannino": "split-name",
+    "Iolanda": "split-name",
+    "SNNLND67R70L259D": "cf",
+    "30/10/1967": "birth-date",
+    "Torre del Greco": "birthplace",
+    "IT41J0300203280194752836471": "iban"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate"
+  ]
+}

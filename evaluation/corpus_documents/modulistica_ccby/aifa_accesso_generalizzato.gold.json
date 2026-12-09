@@ -1,0 +1,38 @@
+{
+  "source": "https://www.aifa.gov.it/documents/20142/1814735/Mod_216_04_rev.3-Richiesta_di_accesso_civico_generalizzato.pdf",
+  "source_sha256": "197a93220584bef4be7c02449ae92ed79cd5f1613bf276205bfdaffdd9692580",
+  "source_extracted_characters": 6028,
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.aifa.gov.it/en/copyright",
+  "family": "modulistica_ccby",
+  "note": "Complete extracted form with fictional data inserted into fields. Extracted reading order is not the layout of a completed original. The gold annotates synthetic values only.",
+  "config": {},
+  "must_remove": [
+    "Bracchetti",
+    "Ottavio",
+    "ottavio.bracchetti@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "ottavio.bracchetti@example.test": "email"
+  },
+  "must_keep": []
+}

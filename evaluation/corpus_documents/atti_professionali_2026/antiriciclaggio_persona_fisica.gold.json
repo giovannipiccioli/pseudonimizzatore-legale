@@ -1,0 +1,36 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_9299/Antiriciclaggio%20PERSONA%20FISICA.docx",
+  "source_sha256": "c8b2536dd86da13f2b5a24a48d0289b00efc007eeacbd80269044cdcc8ea7094",
+  "source_extracted_characters": 9082,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio",
+    "Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

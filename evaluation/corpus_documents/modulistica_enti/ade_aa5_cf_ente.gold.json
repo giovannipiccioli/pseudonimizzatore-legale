@@ -1,0 +1,39 @@
+{
+  "source": "https://www1.agenziaentrate.gov.it/sites/sardegna/files/public/modulistica/attribuzione_codice_fiscale.pdf",
+  "source_sha256": "7bfc3ec4e37f234ffeb62354034b55a2d61778975283ba97449e5049803225b5",
+  "source_extracted_characters": 54743,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: Attribuzione codice fiscale soggetti diversi da persone fisiche. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical AA5/6 form with instructions; representative fields populated.",
+  "config": {},
+  "must_remove": [
+    "Scardamaglia",
+    "Fulvio",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Scardamaglia",
+        "Fulvio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Scardamaglia": "split-name",
+    "Fulvio": "split-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate",
+    "D.P.R."
+  ]
+}

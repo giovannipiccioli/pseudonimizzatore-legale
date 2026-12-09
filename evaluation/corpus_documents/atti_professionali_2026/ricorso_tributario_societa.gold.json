@@ -1,0 +1,24 @@
+{
+  "source": "https://www.odcecge.it/files/Slidelezionipraticanti/secondaparte2015/bozza%20ricorso.pdf",
+  "source_sha256": "a4a7d6f419026ca5c096d28f53b9ef59f7b4d62cc293703c3c1c4ec54ce253a3",
+  "source_extracted_characters": 10595,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

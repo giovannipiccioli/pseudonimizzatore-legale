@@ -1,0 +1,35 @@
+{
+  "source": "https://www.aifa.gov.it/documents/20142/1678131/Dichiarazione_sostitutiva_AIC.docx",
+  "source_sha256": "6c196c820de0f6e2c48821098f93748844984cfd5554401e9624a8ef6343ca86",
+  "source_extracted_characters": 2381,
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.aifa.gov.it/en/copyright",
+  "family": "modulistica_ccby",
+  "note": "Complete extracted form with fictional data inserted into fields. Extracted reading order is not the layout of a completed original. The gold annotates synthetic values only.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "rappresentante",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "rappresentante",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

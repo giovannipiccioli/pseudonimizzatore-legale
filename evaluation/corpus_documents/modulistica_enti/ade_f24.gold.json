@@ -1,0 +1,56 @@
+{
+  "source": "https://telematici.agenziaentrate.gov.it/pdf/ModF24_1copia.pdf",
+  "source_sha256": "51374412441de09d5afc69aa050c95a61682200b0fc334387eb6c8024b703fef",
+  "source_extracted_characters": 2563,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: Modello F24 unificato. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical F24: field order is the frontend PDF text order.",
+  "config": {},
+  "must_remove": [
+    "Scardamaglia",
+    "Fulvio",
+    "SCRFLV75S03A944X",
+    "03/11/1975",
+    "Via Santo Stefano 38"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Scardamaglia",
+        "Fulvio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "03/11/1975"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Santo Stefano 38"
+      ]
+    }
+  ],
+  "shapes": {
+    "Scardamaglia": "split-name",
+    "Fulvio": "split-name",
+    "SCRFLV75S03A944X": "cf",
+    "03/11/1975": "birth-date",
+    "Via Santo Stefano 38": "address"
+  },
+  "must_keep": [
+    "INPS"
+  ]
+}

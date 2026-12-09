@@ -1,0 +1,79 @@
+{
+  "source": "https://www.consip.it/sites/default/files/documenti/Relazione%20del%20collegio%20sindacale%20al%20bilancio%202024.pdf",
+  "source_sha256": "9e39f3ee0d4911d5e9eb7040cff7769f419b630b05e3f41774e43053deaacbe7",
+  "family": "sintetici_fonti_2026",
+  "note": "Original fictional document inspired by this source document type; not an extract, reproduction or translation. All people, companies and case details are invented.",
+  "config": {},
+  "must_remove": [
+    "Salvatore Ascione",
+    "Fulvio Scardamaglia",
+    "SCNSVT65T08F839A",
+    "SCRFLV75S03A944X",
+    "salvatore.ascione@example.test",
+    "fulvio.scardamaglia@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "parte",
+      "values": [
+        "Salvatore Ascione"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "professionista",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "SCNSVT65T08F839A"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "salvatore.ascione@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "parte",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Salvatore Ascione": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "SCNSVT65T08F839A": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "salvatore.ascione@example.test": "email",
+    "fulvio.scardamaglia@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TEST-55/2026"
+  ]
+}

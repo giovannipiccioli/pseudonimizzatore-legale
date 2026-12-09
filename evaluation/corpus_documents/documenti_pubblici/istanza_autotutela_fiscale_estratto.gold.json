@@ -1,0 +1,82 @@
+{
+  "source": "https://shopdata.giuffre.it/media/estratti/ESTRATTO_024210035.pdf",
+  "family": "istanza",
+  "note": "Full source including annexes or extracts; real person names and identifiers substituted. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ferruccio Malaspina",
+    "Malaspina",
+    "Adelasia",
+    "Teodoro",
+    "Nicodemo",
+    "Celeste Bonaventura",
+    "BNVCST77T44G273N",
+    "14/04/1971"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "Ferruccio Malaspina",
+        "Malaspina"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "socio",
+      "values": [
+        "Adelasia"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "socio",
+      "values": [
+        "Teodoro"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "amministratore",
+      "values": [
+        "Nicodemo"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "rappresentante",
+      "values": [
+        "Celeste Bonaventura"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "rappresentante",
+      "values": [
+        "BNVCST77T44G273N"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "rappresentante",
+      "values": [
+        "14/04/1971"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ferruccio Malaspina": "full-name",
+    "Malaspina": "full-name",
+    "Adelasia": "first-name-only",
+    "Teodoro": "first-name-only",
+    "Nicodemo": "first-name-only",
+    "Celeste Bonaventura": "full-name",
+    "BNVCST77T44G273N": "cf",
+    "14/04/1971": "birth-date"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate",
+    "art. 53"
+  ]
+}

@@ -43,6 +43,21 @@ FULL_NAME_NL = rf"{NAME_TOKEN}(?:{SEP_NL}{NAME_TOKEN}){{1,3}}"
 #: Between the words of a name already known: spaces, or one line break (court text wraps
 #: names), never a blank line, where the next paragraph begins.
 NAME_GAP = r"(?:[^\S\n]+|[^\S\n]*\n[^\S\n]*)"
+
+# Paired form fields, in either order. The gap permits the blank underline left
+# by some PDF extractions, but cannot cross a second line or another field.
+_FORM_WORD = r"(?!(?i:nome|cognome|non|nessuno|nessuna|omesso|omessa|assente)\b)\p{Lu}[\p{L}'’\-]*\p{L}"
+_FORM_SURNAME = rf"(?:(?i:de|dei|del|della|di|da|la|lo)[ \t]+)?{_FORM_WORD}"
+_FORM_GAP = r"[ \t_]{0,100}(?:\r?\n[ \t_]{0,100})?"
+_FORM_VALUE_GAP = r"[ \t]*(?:\r?\n[ \t]*)?"
+FORM_NAME_FIELDS = re.compile(
+    rf"(?<!\p{{L}})(?:"
+    rf"\(?(?i:nome)\)?[ \t]*:?[ \t]*{_FORM_VALUE_GAP}(?P<given>{_FORM_WORD})"
+    rf"{_FORM_GAP}\(?(?i:cognome)\)?[ \t]*:?[ \t]*{_FORM_VALUE_GAP}(?P<surname>{_FORM_SURNAME})"
+    rf"|\(?(?i:cognome)\)?[ \t]*:?[ \t]*{_FORM_VALUE_GAP}(?P<surname>{_FORM_SURNAME})"
+    rf"{_FORM_GAP}\(?(?i:nome)\)?[ \t]*:?[ \t]*{_FORM_VALUE_GAP}(?P<given>{_FORM_WORD})"
+    rf")(?![\p{{L}}\p{{N}}'’\-])"
+)
 #: Initials written where a name belongs: "A.G.", "A. G.", "R.A.S." Two or three capitals,
 #: each with its dot, so "C.F. L" and "I.A.c.p." are not initials. Four letters are left
 #: out: they are a sigla (E.N.E.L., A.N.A.S., C.G.I.L.) far more often than a person.
@@ -58,7 +73,8 @@ MONTHS = (r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|
 #: ("Giudice: avv. Biagio Stomeo"): a tax court's lay judge is often a lawyer.
 COUNSEL_CUE = (r"(?<!(?i:consiglier[ea]|referendari[oa]|relatore|presidente|giudice)"
                r"(?:\s+|[^\S\n]*:[^\S\n]*))"
-               r"(?i:avvocat[oi]|avv\.?ti|avv\.?to|avv\.)")
+               r"(?i:avvocat[oi]|avv\.?ti|avv\.?to|avv\.)"
+               r"(?:[^\S\n]+(?i:prof\.?r[ie]|prof\.))?")
 
 COMPANY_SUFFIX = (r"S\.?\s?p\.?\s?A\.?|S\.?\s?r\.?\s?l\.?(?:\s?s\.?)?|S\.?\s?a\.?\s?s\.?|"
                   r"S\.?\s?n\.?\s?c\.?|S\.?c\.?a\.?r\.?l\.?|S\.?c\.?p\.?A\.?|"
@@ -225,11 +241,17 @@ TELEFONO = re.compile(
     rf"|(?!00|(?:19|20)\d{{2}}-){_NUMBER_START}{_NOT_AN_ID}({_PHONE_SHAPES}){_NUMBER_END}")
 
 #: Payment card: sixteen digits, run together or in groups of four, with spaces or
-#: dashes. It is read without a cue, since a run of sixteen digits is no case number.
-#: Not when an identifier word comes before it ("avviso n. 1101013190036351", "cartella
-#: n. 0572021001808368") nor when it is four years in a row ("2006-2007-2008-2009").
+#: dashes. It is read without a cue, except where context identifies another kind of number.
+#: Not after an identifier cue, including a parenthesized number or a subsequent item
+#: in a list of long identifiers; nor when it is four years in a row.
+_ID_LIST_CUE = (r"(?i:\b(?:cartell\w*|partit[ae]|avvis[oi]|accertament[oi]|"
+                r"ingiunzion[ei]|ruol[oi])\b(?:\s+(?:esattoriali|di|pagamento)){0,3}"
+                r"\s*(?:nn?\.?)?)")
+_CARD_IN_ID_LIST = (rf"(?<!{_ID_LIST_CUE}[\s:.\-(]*"
+                    rf"(?:\d{{10,24}}[^\S\r\n]*[,;–-][^\S\r\n]*\n?[^\S\r\n]*){{1,40}})")
 CARTA_PAGAMENTO = re.compile(
-    rf"{_NUMBER_START}{_NOT_AN_ID}(?!(?:(?:19|20)\d{{2}}[ \-]?){{4}}(?!\d))"
+    rf"{_NUMBER_START}{_NOT_AN_ID}(?<!{_ID_CUE}[\s:.\-]*\()"
+    rf"{_CARD_IN_ID_LIST}(?!(?:(?:19|20)\d{{2}}[ \-]?){{4}}(?!\d))"
     rf"(\d{{4}}(?:[ \-]?\d{{4}}){{3}}){_NUMBER_END}")
 
 TARGA = re.compile(r"\b[A-Z]{2}\s?\d{3}\s?[A-Z]{2}\b")
@@ -295,6 +317,15 @@ DATA_NASCITA = re.compile(
     r"(?i:il\s+giorno|il|l['’]|in\s+data|del)?\s*"
     rf"({_DATE_NUMERIC}|{_DATE_WORDS})(?![\p{{L}}\d])")
 
+# Explicit form labels and the colon-separated birthplace/date used in forms.
+# Keep the date next to its label; do not scan ahead to an unrelated act date.
+DATA_NASCITA_CAMPO = re.compile(
+    rf"(?i:data\s+di\s+nascita(?:\s+richiedente)?)\s*[:\-]?\s*"
+    rf"({_DATE_NUMERIC})(?![\p{{L}}\d])")
+DATA_NASCITA_COLON = re.compile(
+    rf"(?i:nat[oa](?:/[ao])?\s+a\s*:)\s*\p{{L}}[\p{{L}} ]{{0,35}}?"
+    rf"\s+(?i:il)\s*:\s*({_DATE_NUMERIC})(?![\p{{L}}\d])")
+
 STRUCTURED = [
     ("CF", CODICE_FISCALE, 0),
     ("IVA", PARTITA_IVA, 1),
@@ -308,6 +339,8 @@ STRUCTURED = [
     ("Albo", NUMERO_ALBO, 1),
     ("Targa", TARGA, 0),
     ("Data_nascita", DATA_NASCITA, 1),
+    ("Data_nascita", DATA_NASCITA_CAMPO, 1),
+    ("Data_nascita", DATA_NASCITA_COLON, 1),
 ]
 """(label, pattern, group) — group 0 means "the whole match is the value"."""
 
@@ -358,9 +391,10 @@ FOREIGN_STREET_ADDRESS = (
 #: The street need not follow the cue: a town, a province or a "presso lo studio
 #: dell'avv. X" may sit between them ("residente in Pratovecchio (AR), loc. Casalino 4").
 #: That gap stops at a semicolon, at the word "sede" and at a full stop, unless the stop
-#: closes a short abbreviation ("avv.", "n."), and at a blank line: the next paragraph
-#: may be a public body's letterhead. The CAP is optional.
-_ADDRESS_GAP = (r"(?:(?!(?i:sede)\b|\n[^\S\n]*\n)[^.;]"
+#: closes a short abbreviation ("avv.", "n."), at a blank line or an opposing-party
+#: heading: the following address may belong to someone else. The CAP is optional.
+_ADDRESS_GAP = (r"(?:(?!(?i:sede)\b|\n[^\S\n]*\n|"
+                r"\n[^\S\n]*(?i:contro|nei\s+confronti)[^\S\n]*:?(?:\n|$))[^.;]"
                 r"|(?<=(?<![\p{L}])\p{L}{1,4})\.)")
 #: Cues naming a property rather than a person; the caller refuses them after a public
 #: body ("il Tribunale, sito in …").
@@ -379,6 +413,12 @@ INDIRIZZO_RIGA = re.compile(
     rf"^[^\S\n]*({STREET_ADDRESS}|{FOREIGN_STREET_ADDRESS})"
     r"(?=[^\S\n]*(?:[,–\-][^\S\n]*\d{5}(?!\d)[^\n]*)?$)", re.M)
 
+# A field label alone is not evidence that an address is private. The caller
+# checks the surrounding block before accepting this proposal.
+INDIRIZZO_CAMPO = re.compile(
+    rf"(?i:\b(?:indirizzo|via\s*/\s*piazza\s+e\s+numero\s+civico))"
+    rf"[^\S\n]*:?[^\S\n]*({STREET_ADDRESS})")
+
 #: The notarial deed's opening: "in Treviso, Via Indipendenza n. 7, nel mio studio".
 INDIRIZZO_STUDIO_DOPO = re.compile(
     rf"({STREET_ADDRESS})(?=[^\S\n]*,?[^\S\n]*(?i:nel|presso\s+il)\s+"
@@ -393,7 +433,7 @@ INDIRIZZO_STUDIO_DOPO = re.compile(
 #: a Wenzhou (Repubblica Popolare Cinese)"): group 2 captures the bracket.
 LUOGO_BIOGRAFICO = re.compile(
     r"(?<![\p{L}])(?i:nat[oa](?:/[ao])?(?:\s+il\s+[\d./\-]+)?|residente|dimorante)\s+"
-    r"(?i:a|ad|in)\s+"
+    r"(?i:a|ad|in)\s*(?::\s*|\s+)"
     r"(\p{Lu}[\p{L}'’\-]*(?:[^\S\n]+[\p{L}'’\-]+){0,4})(?:[^\S\n]*\(([^()\n]{3,40})\))?")
 
 # ── judicial-role evidence ───────────────────────────────────────────────────
@@ -579,7 +619,7 @@ INSTITUTION_HEAD = re.compile(
     # word-bounded, so the surname Aspesi is not one
     r"(?:asur|asp|ausl|usl|ulss|asst|ats|aou|irccs)\b|area\s+vasta|"
     r"presidenza|consiglio|procura|pretura|tribunale|corte|commissione\s+tributaria|"
-    r"prefettura|questura|camera\s+di\s+commercio|poste\s+italiane|ferrovie|"
+    r"prefettura|questura|camera\s+di\s+commercio|registro\s+(?:delle\s+)?imprese\b|poste\s+italiane|ferrovie|"
     r"direzione\s+(?:provinciale|regionale|centrale)|ufficio|ente|croce\s+rossa|"
     r"guardia\s+di\s+finanza|polizia|carabinieri|repubblica|stato|governo|senato|"
     r"parlamento|demanio|dogan|monopoli|finanz|erario|tesoro|assessorat|"
@@ -806,6 +846,9 @@ CF_ADIACENTE = re.compile(
 #: Digital-signature block left in converted PDFs.
 PKI_FIRMA = re.compile(rf"(?i:firmato\s+da)\s*:\s*({FULL_NAME_NL})\s+(?i:emesso)")
 
+# Register entries label notaries explicitly; keep the capture on one line.
+NOTAIO_CAMPO = re.compile(rf"(?i:\bnotaio)[^\S\n]*:[^\S\n]*({FULL_NAME})")
+
 #: The display name of an e-mail header: "Mittente: Giorgia Esposito <g.esposito@…>",
 #: "From: francesca granfione <…>". Only on a header line (From, To, Cc, Da, A,
 #: Mittente, Destinatario), where it may be typed in lower case.
@@ -960,7 +1003,8 @@ PARTY_BLOCK = re.compile(
     r"\bcontro\b)\s*:?\s*"
     r"(.{0,700}?)"
     r"(?=\n\s*[-–]\s*(?i:ricorrent|controricorrent|resistent|intimat|appellant|appellat)"
-    r"|(?i:\bavverso\b|\bFATTI\s+DI\s+CAUSA\b|\bRILEVATO\b|\bRITENUTO\b|\bSVOLGIMENTO\b|"
+    r"|(?i:\bavverso\b|\bavente\s+ad\s+oggetto\b|\batti\s+impositivi\b|"
+    r"\bFATTI\s+DI\s+CAUSA\b|\bRILEVATO\b|\bRITENUTO\b|\bSVOLGIMENTO\b|"
     r"\bMOTIVI\b|\bVista\s+la\s+proposta\b|\budita\s+la\s+relazione\b)|\Z)",
     re.S | re.M)
 

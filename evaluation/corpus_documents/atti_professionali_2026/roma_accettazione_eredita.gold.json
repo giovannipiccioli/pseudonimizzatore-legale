@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_8580/Accettazione%20con%20beneficio%20di%20inventario%20maggiorenni.docx",
+  "source_sha256": "851899e77897e2f413880b6274370a2f44d26904cf4bb2bdd63964583e850af1",
+  "source_extracted_characters": 976,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

@@ -1,0 +1,145 @@
+DELEGA IRREVOCABILE A:
+AGENZIA PROV.
+CODICE FISCALE SCRFLV75S03A944X
+DATI ANAGRAFICI
+DOMICILIO FISCALE
+IMPOSTE DIRETTE – IVA
+CONTRIBUENTE
+RITENUTE ALLA FONTE
+ALTRI TRIBUTI ED INTERESSI
+TOTALE A
+TOTALE E
+TOTALE G
+TOTALE M
+H
+F
+D
+B
+SALDO  (A-B)+/–
++/–
++/–
++/–
++/–
++/–
+SALDO  (C-D)
+SALDO  (E-F)
+SALDO  (G-H)
+SALDO  (I-L)
+SALDO  (M-N)
+EURO +
+SEZIONE REGIONI 
+SEZIONE ICI ED ALTRI TRIBUTI LOCALI
+SALDO FINALE
+cognome, denominazione o ragione sociale Scardamaglia
+comune (o Stato estero) di nascita prov.
+nome Fulvio
+codice tributo rateazione/regione/ prov./mese rif. importi a debito versati importi a credito compensati
+codice tributo rateazione/ mese rif.
+rateazione/
+mese rif.
+importi a debito versati importi a credito compensati
+importi a debito versati importi a credito compensati
+importi a debito versati importi a credito compensati
+importi a debito versati importi a credito compensati
+prov. via e numero civico Via Santo Stefano 38
+PER L’ACCREDITO ALLA TESORERIA COMPETENTE
+codicesede
+codiceregione
+codice ente/codice comune Ravv. Immob. variati Acc. Saldo numero immobili
+codice ente
+causalecontributo matricola INPS/codice INPS/filiale azienda
+periodo di riferimento:da mm/aaaa       a mm/aaaacodice sede causalecontributo codice posizione
+INAIL
+codice sede posizione assicurativa numero c.c. numero di riferimento causale
+DATA
+giorno mese anno
+mese anno
+CODICE BANCA/POSTE/AGENTE DELLA RISCOSSIONE
+AZIENDA CAB/SPORTELLO
+Pagamento effettuato con assegno
+n.ro
+tratto / emesso su
+cod. ABI CAB
+periodo di riferimento:da mm/aaaa       a mm/aaaa
+TOTALE C
+giorno
+comune
+MOD. F24 ICI – 2007  EURO
+ESTREMI DEL VERSAMENTO (DA COMPILARE A CURA DI BANCA/POSTE/AGENTE DELLA RISCOSSIONE)
+TOTALE I L
+data di nascita 03/11/1975
+N
+barrare in caso di anno d’imposta
+non coincidente con anno solare
+sesso (M o F)
+anno di
+riferimento
+anno di
+riferimento
+anno di
+riferimentocodice tributo importi a debito versati importi a credito compensati
+detrazione ICI
+abitazione principale
+codice attocodice ufficio
+bancario/postale
+circolare/vaglia postale
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  ,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  ,,  
+,,  
+,,  
+,,  
+,,  
+,,  ,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  
+,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+,,  ,,  
+Mod. F24
+SEZIONE ALTRI ENTI PREVIDENZIALI ED ASSICURATIVI
+,,  
+COPIA PER IL SOGGETTO CHE EFFETTUA IL VERSAMENTO
+SEZIONE INPS
+,,  ,,  ,,  
+,,  ,,  ,,  
+MODELLO DI PAGAMENTO
+UNIFICATO
+genzia
+ntrate
+codice identificativo
+CODICE FISCALE del coobbligato, erede,
+genitore, tutore o curatore fallimentare
+SEZIONE ERARIO

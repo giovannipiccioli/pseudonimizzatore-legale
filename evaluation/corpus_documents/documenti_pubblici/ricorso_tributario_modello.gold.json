@@ -1,0 +1,91 @@
+{
+  "source": "https://edizioniadmaiora.it/web/binary/download_document?field=file&filename=file_name&id=735&model=product.template.website.specifiche",
+  "family": "ricorso",
+  "note": "Filled the personal header of the complete tax appeal template. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Fulvio Scardamaglia",
+    "BRCTTV68E12E730J",
+    "SCRFLV75S03A944X",
+    "051 2961847",
+    "avv.scardamaglia@example.test",
+    "via Emilia Ponente 214",
+    "12/05/1968",
+    "Lugo"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "ricorrente",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "difensore",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "ricorrente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "051 2961847"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "avv.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "ricorrente",
+      "values": [
+        "via Emilia Ponente 214"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "ricorrente",
+      "values": [
+        "12/05/1968",
+        "Lugo"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "051 2961847": "phone",
+    "avv.scardamaglia@example.test": "email",
+    "via Emilia Ponente 214": "address",
+    "12/05/1968": "birth",
+    "Lugo": "birth"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate",
+    "Corbellini"
+  ]
+}

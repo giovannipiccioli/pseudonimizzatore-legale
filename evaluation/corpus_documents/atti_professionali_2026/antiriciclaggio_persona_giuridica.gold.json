@@ -1,0 +1,36 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_9300/Antiriciclaggio%20PERSONA%20GIURIDICA.docx",
+  "source_sha256": "435230cbd2d3022988ab09c26cce74d1cebf009a970a63f5024622306f51ec8b",
+  "source_extracted_characters": 10548,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio",
+    "Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio",
+        "Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio": "split-name",
+    "Scardamaglia": "split-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

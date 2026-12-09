@@ -1,0 +1,33 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/2_DELEGA_E_MANDATO_A_CONCILIARE_MEDIAZIONE.pdf",
+  "source_sha256": "89b132ca15387015c9bd5d60e6fefd0b30710cdf906c64ad2bb6b11c8e7bea29",
+  "source_extracted_characters": 3603,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

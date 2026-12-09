@@ -10,6 +10,10 @@ from dataclasses import dataclass, field
 
 from .text import normalize_quotes
 
+# This source is both report metadata and an internal policy marker. Keep its
+# spelling stable: callers may inspect Decision.source in saved reports.
+AMBIGUOUS_ALIAS_SOURCE = "alias:ambiguous"
+
 
 def person_key(name: str) -> tuple[str, ...]:
     """Match the same full spelling across case, spacing and name order changes."""
@@ -32,6 +36,15 @@ class Mention:
     full_name: bool = True
 
 
+@dataclass(frozen=True)
+class NameObservation:
+    """An accepted name and the rule or review choice that supplied it."""
+
+    name: str
+    role: str | None
+    source: str
+
+
 @dataclass
 class Entity:
     """A document-local person identity before policy is applied."""
@@ -40,6 +53,7 @@ class Entity:
     role: str
     variants: set[str] = field(default_factory=set)
     sources: set[str] = field(default_factory=set)
+    observations: set[NameObservation] = field(default_factory=set)
 
     @property
     def key(self) -> tuple[str, ...]:

@@ -1,0 +1,70 @@
+{
+  "source": "https://www.comune.amaro.ud.it/wp-content/uploads/2025/02/mod__Istanza_Autotutela.pdf",
+  "family": "istanza",
+  "note": "Filled the name, tax code, birth, residence and contact fields of the tax form. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "BRCTTV68E12E730J",
+    "ottavio.bracchetti@example.test",
+    "051 2961847",
+    "Via Emilia Ponente 214",
+    "12/05/1968",
+    "Lugo"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "istante",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "istante",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "istante",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "istante",
+      "values": [
+        "051 2961847"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "istante",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "istante",
+      "values": [
+        "12/05/1968",
+        "Lugo"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "ottavio.bracchetti@example.test": "email",
+    "051 2961847": "phone",
+    "Via Emilia Ponente 214": "address",
+    "12/05/1968": "birth",
+    "Lugo": "birth"
+  },
+  "must_keep": []
+}

@@ -1,0 +1,79 @@
+{
+  "source": "https://www.mysolution.it/globalassets/fisco/f_formuleemodelli_pdf/f010_f001.pdf",
+  "source_sha256": "3fabb75aa4b25538b859bf342c8cd03cec5977d6a826e21851f666c07c4f306b",
+  "family": "sintetici_fonti_2026",
+  "note": "Original fictional document inspired by this source document type; not an extract, reproduction or translation. All people, companies and case details are invented.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Fulvio Scardamaglia",
+    "BRCTTV68E12E730J",
+    "SCRFLV75S03A944X",
+    "ottavio.bracchetti@example.test",
+    "fulvio.scardamaglia@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "parte",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "professionista",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "parte",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "ottavio.bracchetti@example.test": "email",
+    "fulvio.scardamaglia@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TEST-64/2026"
+  ]
+}

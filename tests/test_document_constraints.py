@@ -274,3 +274,32 @@ def test_round_trip_uses_the_normalized_source():
     text = "Tribunale di Roma. Nato a Roma."
     expected, report = anonymize(text)
     assert anonymize("Tribunale di **Roma**. Nato a Roma.", state=report.state)[0] == expected
+
+
+def test_discovered_person_stays_redacted_when_revised_text_loses_the_cue():
+    original = "Il ricorrente Luca Balestri presenta ricorso. Balestri insiste."
+    first_output, first = anonymize(original, first_names=False)
+    row, = first.state["people"]
+    assert row["name"] == "Luca Balestri"
+    assert first_output == "Il ricorrente Nominativo_1 presenta ricorso. Nominativo_1 insiste."
+
+    saved = json.loads(json.dumps(first.state))
+    revised = "In seguito, Luca Balestri presenta memoria. Luca Balestri replica."
+    output, report = anonymize(revised, state=saved, first_names=False)
+    assert output == "In seguito, Nominativo_1 presenta memoria. Nominativo_1 replica."
+    assert report.state["people"] == [row]
+    assert {d.entity_id for d in report.decisions if d.action == "redact"} == {row["id"]}
+    assert saved == first.state  # replay does not mutate the caller's state
+
+
+def test_discovered_person_and_custom_tag_survive_absence_then_reappearance():
+    _, first = anonymize("Il ricorrente Luca Balestri presenta ricorso.", first_names=False)
+    first.state["people"][0]["placeholder"] = "Parte_A"
+    _, absent = anonymize("La memoria è stata depositata.", state=first.state, first_names=False)
+    row, = first.state["people"]
+    assert absent.state["people"] == [row]
+
+    output, returned = anonymize("Luca Balestri replica.", state=absent.state, first_names=False)
+    assert output == "Parte_A replica."
+    assert returned.state["people"] == [row]
+    assert returned.decisions[0].entity_id == row["id"]

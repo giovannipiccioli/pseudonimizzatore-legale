@@ -1,0 +1,36 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/4_ULTERIORE_PARTE_INVITATA.pdf",
+  "source_sha256": "8bc51d0964f35b4e6b114d230916905556c80ea015cf7c5fff5ebfcdbb5867d9",
+  "source_extracted_characters": 7396,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio",
+    "Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio",
+        "Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio": "split-name",
+    "Scardamaglia": "split-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

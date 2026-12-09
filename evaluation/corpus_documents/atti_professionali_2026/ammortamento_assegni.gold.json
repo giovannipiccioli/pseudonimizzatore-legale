@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_7725/Ammortamento%20assegni%20istanza.pdf",
+  "source_sha256": "9463830323a3fbb48c5d33de7aa88241dd60ca6afb1181c3fa64135861bb2c2e",
+  "source_extracted_characters": 1847,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

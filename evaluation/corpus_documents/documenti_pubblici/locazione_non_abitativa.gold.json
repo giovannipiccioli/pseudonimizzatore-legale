@@ -1,0 +1,63 @@
+{
+  "source": "https://www1.agenziaentrate.gov.it/sites/sicilia/files/private/IMMOBILI/3%20allegato%20schema%20contratto.pdf",
+  "family": "contratto",
+  "note": "Complete public commercial lease template with fictional representatives; optional fields remain as source. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Iolanda Sannino",
+    "BRCTTV68E12E730J",
+    "SNNLND67R70L259D",
+    "30/10/1967",
+    "Torre del Greco"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "locatore",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "conduttore",
+      "values": [
+        "Iolanda Sannino"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "locatore",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "conduttore",
+      "values": [
+        "SNNLND67R70L259D"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "conduttore",
+      "values": [
+        "30/10/1967",
+        "Torre del Greco"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Iolanda Sannino": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SNNLND67R70L259D": "cf",
+    "30/10/1967": "birth",
+    "Torre del Greco": "birth"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate"
+  ]
+}

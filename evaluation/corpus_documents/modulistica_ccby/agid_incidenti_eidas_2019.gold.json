@@ -1,0 +1,35 @@
+{
+  "source": "https://www.agid.gov.it/sites/default/files/repository_files/art._19_incident_reporting_0.xls",
+  "source_sha256": "cdd608cd764c621566efacaba08770fbb48c5709e2719b37305c3eadca34fddd",
+  "source_extracted_characters": 13512,
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.agid.gov.it/it/note-legali.html",
+  "family": "modulistica_ccby",
+  "note": "Complete extracted form with fictional data inserted into fields. Extracted reading order is not the layout of a completed original. The gold annotates synthetic values only.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia",
+    "fulvio.scardamaglia@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "referente",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "referente",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name",
+    "fulvio.scardamaglia@example.test": "email"
+  },
+  "must_keep": []
+}

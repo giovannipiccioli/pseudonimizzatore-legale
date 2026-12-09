@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_6834/Dichiarazione%20di%20adesione%20al%20ricorso%20congiunti%20A.d.S.%20definitiva.docx",
+  "source_sha256": "8813c64c867c3448ea63910b0c1c45587a5117e46d96263b8944c720edfde44c",
+  "source_extracted_characters": 1050,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

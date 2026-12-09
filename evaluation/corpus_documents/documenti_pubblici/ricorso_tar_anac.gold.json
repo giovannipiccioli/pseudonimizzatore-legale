@@ -1,0 +1,429 @@
+{
+  "source": "https://www.unioneamministrativisti.it/wp-content/uploads/2018/12/Ricorso-Linee-Guida-ANAC.pdf",
+  "family": "ricorso",
+  "note": "Full source including annexes or extracts; real person names and identifiers substituted. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ferruccio Malaspina",
+    "FERRUCCIO MALASPINA",
+    "Malaspina",
+    "MALASPINA",
+    "BALDASSARRE ROCCHETTI",
+    "ROCCHETTI",
+    "ARISTIDE FUMAGALLI",
+    "FUMAGALLI",
+    "NICODEMO TAGLIAFERRI",
+    "TAGLIAFERRI",
+    "ORTENSIA VIMERCATI",
+    "VIMERCATI",
+    "Gualtiero Piccinini",
+    "GUALTIERO PICCININI",
+    "Piccinini",
+    "PICCININI",
+    "Amedeo Della Rovere",
+    "AMEDEO DELLA ROVERE",
+    "Della Rovere",
+    "DELLA ROVERE",
+    "LUDOVICA SANSEVERINO",
+    "SANSEVERINO",
+    "OSVALDO DI BENEDETTO",
+    "DI BENEDETTO",
+    "TEODORO VENTIMIGLIA",
+    "VENTIMIGLIA",
+    "ERMENEGILDO TRENTACOSTE",
+    "TRENTACOSTE",
+    "GERVASIO SPADACCINI",
+    "SPADACCINI",
+    "ARCANGELO MONTELEONE",
+    "MONTELEONE",
+    "CELESTE BONAVENTURA",
+    "BONAVENTURA",
+    "AUGUSTO CORBELLINI",
+    "CORBELLINI",
+    "MLSFRC71A14H501B",
+    "RCCBDS73A14H501O",
+    "FMGRTD75A14H501X",
+    "TGLNDM77A14H501H",
+    "VMRRNS72A54H501J",
+    "PCCGTR79A14H501A",
+    "DLLMDA81A14H501O",
+    "SNSLVC74A54H501M",
+    "DBNSLD83A14H501C",
+    "VNTTDR85A14H501F",
+    "TRNRNG87A14H501V",
+    "SPDGVS89A14H501X",
+    "MNTRNG91A14H501L",
+    "BNVCST76A54H501K",
+    "CRBGST93A14H501K",
+    "studio.trentacoste@example.test",
+    "difensore@example.test",
+    "avv.scardamaglia@example.test",
+    "difesa@example.test",
+    "0532 774519",
+    "081 5563127",
+    "3357749218",
+    "+39 011 4478230",
+    "Via Ippolito Nievo n. 47"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "Ferruccio Malaspina",
+        "FERRUCCIO MALASPINA",
+        "Malaspina",
+        "MALASPINA"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "BALDASSARRE ROCCHETTI",
+        "ROCCHETTI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ARISTIDE FUMAGALLI",
+        "FUMAGALLI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "NICODEMO TAGLIAFERRI",
+        "TAGLIAFERRI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ORTENSIA VIMERCATI",
+        "VIMERCATI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "Gualtiero Piccinini",
+        "GUALTIERO PICCININI",
+        "Piccinini",
+        "PICCININI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "Amedeo Della Rovere",
+        "AMEDEO DELLA ROVERE",
+        "Della Rovere",
+        "DELLA ROVERE"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "LUDOVICA SANSEVERINO",
+        "SANSEVERINO"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "OSVALDO DI BENEDETTO",
+        "DI BENEDETTO"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "TEODORO VENTIMIGLIA",
+        "VENTIMIGLIA"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ERMENEGILDO TRENTACOSTE",
+        "TRENTACOSTE"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "GERVASIO SPADACCINI",
+        "SPADACCINI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ARCANGELO MONTELEONE",
+        "MONTELEONE"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "CELESTE BONAVENTURA",
+        "BONAVENTURA"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "AUGUSTO CORBELLINI",
+        "CORBELLINI"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "MLSFRC71A14H501B"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "RCCBDS73A14H501O"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "FMGRTD75A14H501X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "TGLNDM77A14H501H"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "VMRRNS72A54H501J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "PCCGTR79A14H501A"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "DLLMDA81A14H501O"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "SNSLVC74A54H501M"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "DBNSLD83A14H501C"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "VNTTDR85A14H501F"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "TRNRNG87A14H501V"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "SPDGVS89A14H501X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "MNTRNG91A14H501L"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "BNVCST76A54H501K"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "CRBGST93A14H501K"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "studio.trentacoste@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "difensore@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "avv.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "difesa@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "0532 774519"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "081 5563127"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "3357749218"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "+39 011 4478230"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "difensore",
+      "values": [
+        "Via Ippolito Nievo n. 47"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ferruccio Malaspina": "full-name",
+    "FERRUCCIO MALASPINA": "full-name",
+    "Malaspina": "full-name",
+    "MALASPINA": "full-name",
+    "BALDASSARRE ROCCHETTI": "full-name",
+    "ROCCHETTI": "full-name",
+    "ARISTIDE FUMAGALLI": "full-name",
+    "FUMAGALLI": "full-name",
+    "NICODEMO TAGLIAFERRI": "full-name",
+    "TAGLIAFERRI": "full-name",
+    "ORTENSIA VIMERCATI": "full-name",
+    "VIMERCATI": "full-name",
+    "Gualtiero Piccinini": "full-name",
+    "GUALTIERO PICCININI": "full-name",
+    "Piccinini": "full-name",
+    "PICCININI": "full-name",
+    "Amedeo Della Rovere": "full-name",
+    "AMEDEO DELLA ROVERE": "full-name",
+    "Della Rovere": "full-name",
+    "DELLA ROVERE": "full-name",
+    "LUDOVICA SANSEVERINO": "full-name",
+    "SANSEVERINO": "full-name",
+    "OSVALDO DI BENEDETTO": "full-name",
+    "DI BENEDETTO": "full-name",
+    "TEODORO VENTIMIGLIA": "full-name",
+    "VENTIMIGLIA": "full-name",
+    "ERMENEGILDO TRENTACOSTE": "full-name",
+    "TRENTACOSTE": "full-name",
+    "GERVASIO SPADACCINI": "full-name",
+    "SPADACCINI": "full-name",
+    "ARCANGELO MONTELEONE": "full-name",
+    "MONTELEONE": "full-name",
+    "CELESTE BONAVENTURA": "full-name",
+    "BONAVENTURA": "full-name",
+    "AUGUSTO CORBELLINI": "full-name",
+    "CORBELLINI": "full-name",
+    "MLSFRC71A14H501B": "cf",
+    "RCCBDS73A14H501O": "cf",
+    "FMGRTD75A14H501X": "cf",
+    "TGLNDM77A14H501H": "cf",
+    "VMRRNS72A54H501J": "cf",
+    "PCCGTR79A14H501A": "cf",
+    "DLLMDA81A14H501O": "cf",
+    "SNSLVC74A54H501M": "cf",
+    "DBNSLD83A14H501C": "cf",
+    "VNTTDR85A14H501F": "cf",
+    "TRNRNG87A14H501V": "cf",
+    "SPDGVS89A14H501X": "cf",
+    "MNTRNG91A14H501L": "cf",
+    "BNVCST76A54H501K": "cf",
+    "CRBGST93A14H501K": "cf",
+    "studio.trentacoste@example.test": "contact",
+    "difensore@example.test": "contact",
+    "avv.scardamaglia@example.test": "contact",
+    "difesa@example.test": "contact",
+    "0532 774519": "contact",
+    "081 5563127": "contact",
+    "3357749218": "contact",
+    "+39 011 4478230": "contact",
+    "Via Ippolito Nievo n. 47": "address-studio"
+  },
+  "must_keep": [
+    "TRIBUNALE"
+  ]
+}

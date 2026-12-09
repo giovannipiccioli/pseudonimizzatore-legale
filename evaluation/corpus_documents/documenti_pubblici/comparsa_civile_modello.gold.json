@@ -1,0 +1,90 @@
+{
+  "source": "https://www.lanuovaproceduracivile.com/wp-content/uploads/2023/05/costituzione.pdf",
+  "family": "memoria",
+  "note": "Filled the two parties and counsel in the full civil defence template. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Bracchetti",
+    "Iolanda Sannino",
+    "Fulvio Scardamaglia",
+    "Corrado Lanzillotta",
+    "BRCTTV68E12E730J",
+    "SCRFLV75S03A944X",
+    "avv.scardamaglia@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "convenuto",
+      "values": [
+        "Ottavio Bracchetti",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "attrice",
+      "values": [
+        "Iolanda Sannino"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "difensore",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "difensore",
+      "values": [
+        "Corrado Lanzillotta"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "convenuto",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "difensore",
+      "values": [
+        "avv.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "convenuto",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Bracchetti": "full-name",
+    "Iolanda Sannino": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "Corrado Lanzillotta": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "avv.scardamaglia@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TRIBUNALE"
+  ]
+}

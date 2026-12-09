@@ -1,0 +1,138 @@
+{
+  "source": "https://bussola.s3.eu-west-1.amazonaws.com/1852699/statuto.pdf",
+  "family": "verbale",
+  "note": "Full source including annexes or extracts; real person names and identifiers substituted. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ferruccio Malaspina",
+    "FERRUCCIO MALASPINA",
+    "MALASPINA FERRUCCIO",
+    "Malaspina",
+    "MALASPINA",
+    "ROCCHETTI BALDASSARRE",
+    "Rocchetti Baldassarre",
+    "Rocchetti",
+    "ROCCHETTI",
+    "FUMAGALLI ARISTIDE",
+    "Fumagalli Aristide",
+    "Fumagalli",
+    "FUMAGALLI",
+    "NICODEMO TAGLIAFERRI",
+    "TAGLIAFERRI",
+    "RCCBDS73A14H501O",
+    "FMGRTD75A14H501X",
+    "14 gennaio 1973",
+    "14 gennaio 1975",
+    "14/01/1975",
+    "via Ippolito Nievo civico n. 47",
+    "via Guido Cavalcanti civico n. 3",
+    "VIA GUIDO CAVALCANTI 3"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "Ferruccio Malaspina",
+        "FERRUCCIO MALASPINA",
+        "MALASPINA FERRUCCIO",
+        "Malaspina",
+        "MALASPINA"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ROCCHETTI BALDASSARRE",
+        "Rocchetti Baldassarre",
+        "Rocchetti",
+        "ROCCHETTI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "FUMAGALLI ARISTIDE",
+        "Fumagalli Aristide",
+        "Fumagalli",
+        "FUMAGALLI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "NICODEMO TAGLIAFERRI",
+        "TAGLIAFERRI"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "RCCBDS73A14H501O"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "FMGRTD75A14H501X"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "socio",
+      "values": [
+        "14 gennaio 1973",
+        "14 gennaio 1975",
+        "14/01/1975"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "socio",
+      "values": [
+        "via Ippolito Nievo civico n. 47"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "socio",
+      "values": [
+        "via Guido Cavalcanti civico n. 3",
+        "VIA GUIDO CAVALCANTI 3"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ferruccio Malaspina": "full-name",
+    "FERRUCCIO MALASPINA": "full-name",
+    "MALASPINA FERRUCCIO": "full-name",
+    "Malaspina": "full-name",
+    "MALASPINA": "full-name",
+    "ROCCHETTI BALDASSARRE": "full-name",
+    "Rocchetti Baldassarre": "full-name",
+    "Rocchetti": "full-name",
+    "ROCCHETTI": "full-name",
+    "FUMAGALLI ARISTIDE": "full-name",
+    "Fumagalli Aristide": "full-name",
+    "Fumagalli": "full-name",
+    "FUMAGALLI": "full-name",
+    "NICODEMO TAGLIAFERRI": "full-name",
+    "TAGLIAFERRI": "full-name",
+    "RCCBDS73A14H501O": "cf",
+    "FMGRTD75A14H501X": "cf",
+    "14 gennaio 1973": "birth-date",
+    "14 gennaio 1975": "birth-date",
+    "14/01/1975": "birth-date",
+    "via Ippolito Nievo civico n. 47": "address",
+    "via Guido Cavalcanti civico n. 3": "address",
+    "VIA GUIDO CAVALCANTI 3": "address"
+  },
+  "must_keep": [
+    "Registro Imprese"
+  ]
+}

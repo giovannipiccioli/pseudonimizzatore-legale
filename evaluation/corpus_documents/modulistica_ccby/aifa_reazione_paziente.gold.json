@@ -1,0 +1,38 @@
+{
+  "source": "https://www.aifa.gov.it/documents/20142/1719229/scheda_ADR_paziente.docx",
+  "source_sha256": "81f4ddaf90f033a5bc074c7bc27e0b95f4e78ffa05f015201c171812d2944741",
+  "source_extracted_characters": 9931,
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.aifa.gov.it/en/copyright",
+  "family": "modulistica_ccby",
+  "note": "Complete extracted form with fictional data inserted into fields. Extracted reading order is not the layout of a completed original. The gold annotates synthetic values only.",
+  "config": {},
+  "must_remove": [
+    "Ottavio",
+    "Bracchetti",
+    "ottavio.bracchetti@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "segnalatore",
+      "values": [
+        "Ottavio",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "segnalatore",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "ottavio.bracchetti@example.test": "email"
+  },
+  "must_keep": []
+}

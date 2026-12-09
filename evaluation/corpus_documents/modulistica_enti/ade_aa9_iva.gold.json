@@ -1,0 +1,50 @@
+{
+  "source": "https://www1.agenziaentrate.gov.it/modulistica/altri/aa9modc_new.pdf",
+  "source_sha256": "ff541fa1fa66a8de5e0c9f0db2e720607969f4f6afe7b73a44d979e9fab9334b",
+  "source_extracted_characters": 6566,
+  "family": "modulistica_enti",
+  "note": "Agenzia delle Entrate: Dichiarazione inizio attività IVA persone fisiche; modello storico. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical AA9/7 form; the source extraction interleaves field labels.",
+  "config": {},
+  "must_remove": [
+    "Ascione Salvatore",
+    "Ascione",
+    "Salvatore",
+    "SCNSVT65T08F839A",
+    "08/12/1965"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Ascione Salvatore",
+        "Ascione",
+        "Salvatore"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SCNSVT65T08F839A"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "08/12/1965"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ascione Salvatore": "split-name",
+    "Ascione": "split-name",
+    "Salvatore": "split-name",
+    "SCNSVT65T08F839A": "cf",
+    "08/12/1965": "birth-date"
+  },
+  "must_keep": [
+    "D.P.R."
+  ]
+}

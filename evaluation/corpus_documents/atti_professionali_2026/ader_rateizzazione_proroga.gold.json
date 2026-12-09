@@ -1,0 +1,33 @@
+{
+  "source": "https://www.agenziaentrateriscossione.gov.it/.files/it/modulistica/RDP.pdf",
+  "source_sha256": "570e390fc0ec8f6377badf9562abb8c2b59040d05e6bfb7d3c0568f84f5acaf6",
+  "source_extracted_characters": 30976,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

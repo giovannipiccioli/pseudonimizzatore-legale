@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_6828/Autorizzazione%20a%20rinunciare%20a%20eredit%C3%A0.pdf",
+  "source_sha256": "78b1bd33fad7217098f668ad179a6fbe11f2021ecd1984398b001dff2be4057a",
+  "source_extracted_characters": 1517,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

@@ -1,0 +1,24 @@
+{
+  "source": "https://www.adm.gov.it/portale/documents/20182/2787073/DOMANDA%20DI%20RIMBORSO%20%28REP%29.pdf/36e3058a-51f2-4d35-82ff-a2a9835c64f4",
+  "source_sha256": "34b77dfcb645f3d77fd9752d3502494996e474154545890d079bbdc284fedb29",
+  "source_extracted_characters": 7786,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

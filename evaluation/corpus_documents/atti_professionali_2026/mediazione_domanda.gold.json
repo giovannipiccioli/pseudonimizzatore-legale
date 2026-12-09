@@ -1,0 +1,36 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/1_MODULO_MEDIAZIONE_DOMANDA.pdf",
+  "source_sha256": "28efc247cc3f75fd7effb0666b0156579da60de64652574eae79b978173c5eeb",
+  "source_extracted_characters": 18067,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio",
+    "Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

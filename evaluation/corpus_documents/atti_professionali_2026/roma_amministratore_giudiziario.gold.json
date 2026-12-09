@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_10406/Domanda%20per%20amministratori%20giudiziari.docx",
+  "source_sha256": "8ad6a1e419afd395da808a56b4d339a61af6d7c2c5588256dc754fd4c069d760",
+  "source_extracted_characters": 3422,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

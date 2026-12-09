@@ -1,0 +1,36 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/3_ULTERIORE_PARTE_ISTANTE.pdf",
+  "source_sha256": "1630a81f185f0f682b7bb84b57acb7c11420f7002d6731a7fe3c4b5bcf18dce7",
+  "source_extracted_characters": 11178,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio",
+    "Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

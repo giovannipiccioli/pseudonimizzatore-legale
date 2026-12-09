@@ -1,0 +1,36 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/5_MODULO_ADESIONE.pdf",
+  "source_sha256": "7f780260765d4efdb0653f10eab826d05181327369e424a08c9ded81ca09bd3f",
+  "source_extracted_characters": 16089,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio",
+    "Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio",
+        "Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio": "split-name",
+    "Bracchetti": "split-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

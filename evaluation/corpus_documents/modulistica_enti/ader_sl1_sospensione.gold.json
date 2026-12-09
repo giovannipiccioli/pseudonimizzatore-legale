@@ -1,0 +1,59 @@
+{
+  "source": "https://www.agenziaentrateriscossione.gov.it/export/.files/it/modulistica/SL1-1.pdf",
+  "source_sha256": "e9ec9494769491eb9e6ed2ad3c3975d45094fc657ced4b09473ac47e73584e4f",
+  "source_extracted_characters": 13938,
+  "family": "modulistica_enti",
+  "note": "Agenzia Entrate Riscossione: SL1 sospensione legale. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. SL1 fields populated in place; personal data are invented.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "12/05/1968",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Ottavio Bracchetti",
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "12/05/1968"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "split-name",
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "12/05/1968": "birth-date",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "INPS"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "https://www.bfspa.it/files/02852/8bfbilancio2024relazionecs30aprile2024finale.pdf",
+  "source_sha256": "c7860ff4533e84ceb0c4b03e6fa3fa1c52d4c46e0b3ea5884e5d8d0af171b303",
+  "family": "sintetici_fonti_2026",
+  "note": "Original fictional document inspired by this source document type; not an extract, reproduction or translation. All people, companies and case details are invented.",
+  "config": {},
+  "must_remove": [
+    "Salvatore Ascione",
+    "Fulvio Scardamaglia",
+    "SCNSVT65T08F839A",
+    "SCRFLV75S03A944X",
+    "salvatore.ascione@example.test",
+    "fulvio.scardamaglia@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "parte",
+      "values": [
+        "Salvatore Ascione"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "professionista",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "SCNSVT65T08F839A"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "salvatore.ascione@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "parte",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Salvatore Ascione": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "SCNSVT65T08F839A": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "salvatore.ascione@example.test": "email",
+    "fulvio.scardamaglia@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TEST-59/2026"
+  ]
+}

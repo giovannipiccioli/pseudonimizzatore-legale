@@ -1,0 +1,74 @@
+{
+  "source": "https://ca-venezia.giustizia.it/cmsresources/cms/documents/Istanza%20patrocino%20Stato%20Civile.pdf",
+  "source_sha256": "e4f7a91bb31cb9062dc6e543eef81897b74c32d3639f7b503e9e61f221d1c91e",
+  "source_extracted_characters": 8080,
+  "family": "modulistica_enti",
+  "note": "Corte di Appello di Venezia: Istanza patrocinio a spese dello Stato civile. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Applicant fields in a label-above-value layout; other form sections remain present.",
+  "config": {},
+  "must_remove": [
+    "Sannino",
+    "Iolanda",
+    "SNNLND67R70L259D",
+    "30/10/1967",
+    "Torre del Greco",
+    "Parco Comola Ricci 98",
+    "347 2290614"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Sannino",
+        "Iolanda"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SNNLND67R70L259D"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "30/10/1967"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Torre del Greco"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Parco Comola Ricci 98"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "347 2290614"
+      ]
+    }
+  ],
+  "shapes": {
+    "Sannino": "split-name",
+    "Iolanda": "split-name",
+    "SNNLND67R70L259D": "cf",
+    "30/10/1967": "birth-date",
+    "Torre del Greco": "birthplace",
+    "Parco Comola Ricci 98": "address",
+    "347 2290614": "phone"
+  },
+  "must_keep": [
+    "D.P.R."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "source": "https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%207977%20del%2019-03-2010_Allegato%20n%203.pdf",
+  "source_sha256": "83831eee52ce11fe62ea317f37fb59db6bda5b87d1522d571f2ad0eec9fd74c6",
+  "source_extracted_characters": 14987,
+  "family": "modulistica_enti",
+  "note": "INPS: RED/EST dichiarazione redditi pensionati estero; storico. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical INPS overseas pensioner form; source fields use table labels.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia",
+    "Scardamaglia",
+    "Fulvio",
+    "SCRFLV75S03A944X",
+    "03/11/1975",
+    "Via Santo Stefano 38",
+    "fulvio.scardamaglia@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Fulvio Scardamaglia",
+        "Scardamaglia",
+        "Fulvio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "03/11/1975"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Santo Stefano 38"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "split-name",
+    "Scardamaglia": "split-name",
+    "Fulvio": "split-name",
+    "SCRFLV75S03A944X": "cf",
+    "03/11/1975": "birth-date",
+    "Via Santo Stefano 38": "address",
+    "fulvio.scardamaglia@example.test": "email"
+  },
+  "must_keep": [
+    "INPS"
+  ]
+}

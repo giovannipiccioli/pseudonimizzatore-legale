@@ -1,0 +1,123 @@
+[Foglio: Foglio1]
+Modulo per le notifiche di violazioni di sicurezza o perdite di integrità ai sensi dell’art. 19 del Regolamento eIDAS
+A norma dell’art. 19(2) del Regolamento eIDAS  - Requisiti di sicurezza relativi ai prestatori di servizi fiduciari – i prestatori di servizi fiduciari qualificati hanno l’obbligo di notificare ad AgID e, nei casi applicabili, agli altri organismi interessati, eventuali violazioni della sicurezza o perdite di integrità .  
+In linea con le Linee Guida ENISA (https://www.enisa.europa.eu/publications/article19-incident-reporting-framework), è richiesto uno schema di classificazione degli incidenti secondo  5 livelli di severity (1 “No impact”; 5 “Disastrous”), con un insieme minimo di informazioni da indicare .  
+La notifica dovrà essere effettuata mediante il modulo sotto riportato, che dovrà essere inviato ad AgID entro 24 ore per gli incidenti di severity 3, 4, e 5 ed entro 5 giorni per quelli di severity  1 e 2. Il modulo dovrà essere sottoscritto con firma digitale e cifrato mediante la chiave pubblica scaricabile da:
+https://www.agid.gov.it/it/piattaforme/firma-elettronica-qualificata (selezionare "Documentazione")
+ed inviato all’indirizzo “protocollo@pec.agid.gov.it” e all’indirizzo “vigilanza@agid.gov.it”. 
+I campi sono tutti obbligatori
+L'intempestiva o non completa notifica delle violazioni di sicurezza o perdite di integrità o interruzioni di servizio è sanzionabile ai sensi dell'art.32-bis del CAD 
+<TSP> Servizi Fiduciari Aurora S.r.l.
+Referente: Fulvio Scardamaglia
+Email: fulvio.scardamaglia@example.test 
+ID Incident
+a | General description of the security incident: Free text description
+Start date and time  (yyyy/mm/dd; hh:mm) - End date and time  (yyyy/mm/dd; hh:mm) 
+b | Total duration of the security incident: The duration of the incident is the time span between the point of time when the degradation of the service is perceived and when the service is available again to the end-user, or simply the length of time the end-user was unable to use the service
+Impact of security incident:
+Percentage of subscribers affected
+Severity of the incident: 
+1. No impact 
+2. Insignificant impact: provider assets were affected but no impact on core services 
+3. Significant impact: part of the customers/services is affected 
+4. Severe impact: large part of the customers/services is affected 
+5. Disastrous: the entire organisation, all services, all certificates are affected 
+ 
+Personal data impacted
+c | Number of subscriptions
+Cross-border impact
+d | Services affected: A (multiple) choice of one or more service(s) impacted by the incident (Electronic signature service; Electronic seal service; Electronic tile stamp service; Registered delivery service; Website authentication certificate service; Preservation service)
+e | Asset types affected: A (multiple) choice of one or more asset(s) impacted by the incident. 
+f | Category of impact: Choose all that apply of: Confidentiality; Integrity; Availability
+g | Impact on assets: Find on the impact assessment table the corresponding value: Low; Medium; High
+h | Trust service concerned: Qualified or non-Qualified trust service provider
+i | Root cause category: Choose one of: human error, external or internal malicious actions, natural disaster, system failure, third party
+l | Detailed causes: Detailed description of causes and the course of the security incident
+m | Mitigating security measures: Description of mitigating security measures taken to address the security incident (in the response phase)
+n | Improvements and lessons learned: Describe what measures have been taken or are planned to prevent similar incidents from occurring
+o | Notifications and information: 
+Other authorities notified, nationally
+Other authorities notified, abroad
+Customers affected notified
+ Public informed
+Information disclosure by supervisory body under freedom of information legislation
+p | Scenarios/examples of security incidents in the context of eIDAS article 19
+1. No impact
+2. Insignificant impact: provider assets were affected but no impact on core services
+3. Significant impact: part of the customers/services is affected
+4. Severe impact: large part of the customers/services is affected
+5. Disastrous: the entire organisation, all services, all certificates are affected
+Examples for level 2
+1 | The same sourced clock signal arrives at different components at different times. This can be produced by many different causes. | free text
+2 | Different local timestamping units with local time do not reflect the real time. Not using a real TSA can produce different times when generated locally because they are based on local com-puter time which can reflect another time different than the official one.
+3 | The delivery service produces erroneous evidences due to inaccurate responses by the signing platform.
+4 | Unavailability of the recipient address due to several causes
+5 | The evidence is not maintained properly or not even stored.
+6 | The request has been delivered correctly, the evidences generated and signed but the sender is unable to check the successful conclusion of the service because he is unable to receive the evidence due to several reasons, for example, in a REM solution, the sender email box is full and can´t receive any email.
+7 | Applications are experiencing delays when interacting with the signature/seal creation plat-form even if the platform is still creating the signature.
+8 | Applications are experiencing delays when interacting with the platform even if the platform is still validating the signature.
+9 | Issues that can generate a possible compromise of the hardware which supports the software platforms.
+Examples for level 3
+1 | An applicant claims an incorrect identity by using a forged ID. | free text
+2 | A subscriber denies registration, claiming that did not register that token.
+3 | A key created by the TSP for a subscriber is copied by an attacker as it is transported from the TSP to the subscriber during token issuance.
+4 | A new password created by the subscriber is modified by an attacker as it is being submitted to the TSP during the credential issuance phase.
+5 | A person claiming to be the subscriber is issued credentials for that subscriber
+6 | A physical token is stolen by an attacker.
+7 | The responses to token prompts are easily discovered through searching various data sources.
+8 | The subscriber’s token has been copied with or without his or her knowledge
+9 | The token secret or authenticator is revealed to the attacker as the subscriber is submitting the token to send over the network
+10 | The token is exposed using analytical methods outside the authentication mechanism.
+11 | The token secret or authenticator is captured by fooling the subscriber into thinking the attacker is a third relying party.
+12 | The attacker establishes a level of trust with a subscriber in order to convince the subscriber to reveal his or her token or token secret.
+13 | Usernames and passwords stored in a system file are revealed.
+14 | The file that maps usernames to passwords within the TSP is hacked so that the mappings are modified, and existing passwords are replaced by passwords known to the attacker.
+15 | The credential has been copied without knowledge for fraudulent use.
+16 | An attacker is able to view requests and responses between the CA and the VA.
+17 | An attacker is able to masquerade as the CA and provide bogus responses to the VA verification requests.
+18 | The password file or the TSP is unavailable to provide password and username mappings.
+19 | Password renewed by the TSP for a subscriber is copied by an attacker as it is transported from the TSP to the subscriber.
+20 | New password created by the subscriber is modified by an attacker as it is being submitted to the TSP to replace an expired password.
+21 | The TSP is compromised through unauthorized physical or logical access resulting in issuance of fraudulent credentials.
+22 | An attacker takes advantage of a weak credential issuance/renewal protocol
+23 | Stale CRLs allow accounts (that should have been locked as a result of credential revocation) to be used by an attacker.
+24 | A hardware token is used after the corresponding credential was revoked or expired.
+25 | Applications request for the status of a certificate and they are provided with erroneous an-swers.
+26 | Lack of synchronisation amongst the different time sources used by the TSP. 
+27 | No access to the signature/seal creation and validation and verification services: The services are not accessible.
+28 | No access to the timestamping service: The timestamp service is not accessible.
+29 | No access to the certificate validation service: the validation of certificates service is not acces-sible.
+30 | Although the signature/seal creation platform can access to the different platforms needed, the response received by these platforms is inaccurate and then the signature/seal can´t be created.
+31 | Due to the lack of updated signature formats the platform creates signatures which are not in line with the standards.
+32 | The TSP provides multiple signature/seal creation service platforms which are not synchro-nised, and this creates incorrect configurations and issues when accessing one or each other different platform.
+33 | No access to the preservation of electronic signatures/seals service: the preservation service is not accessible.
+34 | The TSP provides multiple validations of signatures/seals service platforms which are not syn-chronised, and this creates incorrect configurations and issues when accessing one or each other different platform.
+35 | Although VA and/or TSA are accessible by the signature/seal validation platform, the response received by these platforms is inaccurate (see validation and timestamping services) and then the signature can´t be validated.
+36 | No access to the signatures/seals creation and validation and verification services: The service is not accessible.
+37 | An attacker manages to gain access to the data preserved.
+38 | The integrity of the information preserved is altered over the years due to different causes (e.g. improper environmental conditions, media obsolescence, purposeful destruction or theft, com-puter virus, hardware, software or operator error).
+39 | The tools which were used to generate the original data become obsolete and not supported by their vendors any more.
+40 | Online/offline guessing: An attacker performs repeated logon trials by guessing possible values of the token authenticator.
+41 | Phishing: A subscriber is lured and tricked into revealing his or her token secret, sensitive per-sonal data or authenticator values.
+42 | Pharming: A subscriber is routed to an attacker’s website through manipulation of the domain name service or routing tables
+43 | Eavesdropping: An attacker listens passively to the authentication protocol to capture infor-mation which can be used in a subsequent active attack to masquerade as the claimant.
+44 | Replay: An attacker is able to replay previously captured messages to authenticate as that claimant.
+45 | Session hijack: An attacker is able to insert to a successful authentication exchange between the two parties.
+46 | Man in the middle: An attacker intercepts and alters the content of the authentication protocol messages.
+47 | An incident with an impact on platform software: This scenario covers all the possible impact on the software used for a TSP to provide the trust services specified as in eIDAS. It involves possible compromise of the CA, RA, VA, TSA, signing, preservation and delivery software.
+48 | Inadequate use of algorithms: This scenario affects key generation or certificate generation, electronic signature creation, etc. It involves the use of deprecated, weak or obsolete algo-rithms.
+49 | Archive issues: According to eIDAS, the archival assets cover all aspects related to documenta-tion and the log files of all tasks performed by the TSPs.
+50 | Networking issues: Unavailability of networking infrastructure including hardware (firewalls, routers, cables …) as well as software (the firmware managing the devices).
+51 | Compromise of supporting tools
+Examples for level 4
+1 | Inconsistency between OCSP and CRL information. | free text
+2 | An attacker manages to fraudulently repeat or delay a valid data transmission.
+3 | The validation service is temporarily unavailable causing applications fail due to not having a proper response for those who didn´t cache answers.
+4 | The validation service is temporarily unavailable causing applications fail due to not having a proper response for those who didn´t cache answers.
+5 | A compromised TSA may incur in the issuance of incorrect or fraudulent time stamp tokens
+6 | Due to the lack of updated signature formats the signing platform creates signatures which are not in line with the standards and can´t be validated properly.
+7 | Due to the lack of updated signature formats the signing platform creates signatures which are not in line with the standards and can´t be validated properly.
+8 | Unintentional use of certificates for other purposes.
+Examples for level 5
+1 | Compromise of private keys: The secrecy of the private key is critical for each asymmetric cryp-tosystem. Any compromise of the private key severely affects the users and the services which depend on this key21.
+2 | Compromise on key devices: For example HSM (Hardware Security Model), smartcards, USB tokens and FIDO token. It implies the loss, robbery, blocking, etc. of the device and also the unavailability to use/recover/revoke the cryptographic material.

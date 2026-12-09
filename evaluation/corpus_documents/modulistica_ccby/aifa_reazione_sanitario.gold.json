@@ -1,0 +1,35 @@
+{
+  "source": "https://www.aifa.gov.it/documents/20142/1719229/scheda_ADR_operatore_sanitario.docx",
+  "source_sha256": "efcacacfb925071e53ebe2b35354bf2604ff5d4a9e99ff320ed4f56bed0537f3",
+  "source_extracted_characters": 11811,
+  "license": "CC-BY-4.0",
+  "license_url": "https://www.aifa.gov.it/en/copyright",
+  "family": "modulistica_ccby",
+  "note": "Complete extracted form with fictional data inserted into fields. Extracted reading order is not the layout of a completed original. The gold annotates synthetic values only.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia",
+    "fulvio.scardamaglia@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "segnalatore",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "segnalatore",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name",
+    "fulvio.scardamaglia@example.test": "email"
+  },
+  "must_keep": []
+}

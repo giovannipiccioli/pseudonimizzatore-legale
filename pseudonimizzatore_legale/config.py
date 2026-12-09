@@ -42,6 +42,12 @@ class Config:
         ``False`` (the default) tags every person ``Nominativo_N``. ``True`` names the
         detected role instead: ``Ricorrente_N``, ``Resistente_N``, ``Difensore_N``.
         Detection is identical either way, and the report keeps the role.
+    letter_tags
+        ``False`` (the default) numbers tags ``Nominativo_1``, ``Nominativo_2``…
+        ``True`` letters them ``Nominativo_A`` … ``Nominativo_Z``, ``Nominativo_AA``…
+        Use it when the tagged text will sit next to documents pseudonymized elsewhere,
+        which use digits: a reader, or a model, cannot take their ``Nominativo_1`` for
+        yours, and `restore` leaves it alone. Supplied placeholders are kept as given.
     redact_people, redact_other_data
         Replace detected person names and other personal data respectively. Both
         default to True. Companies have their own policy. Explicit review choices
@@ -121,6 +127,7 @@ class Config:
     profile: str = "legal"
     companies: CompanyPolicy = False
     roles: bool = False
+    letter_tags: bool = False
     keep_roles: tuple[str, ...] = ()
     keep_case_numbers: bool = True
     sanitize: bool = True

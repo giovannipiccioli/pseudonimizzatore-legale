@@ -1,0 +1,253 @@
+DITTA OVVERO COGNOME E NOME
+VOLUME D’AFFARI PRESUNTO
+INTERNET SERVICE PROVIDER
+INDIRIZZO DEL SITO WEB OSPITANTEPROPRIO
+QUADRO A
+TIPO DI DICHIARAZIONE
+QUADRO B
+SOGGETTO D’IMPOSTA
+Dati identificativi
+Residenza anagrafica o,
+se diverso,
+Domicilio Fiscale
+DICHIARAZIONE DI INIZIO ATTIVITÀ,
+VARIAZIONE DATI O CESSAZIONE ATTIVITÀ AI FINI IVA
+(IMPRESE INDIVIDUALI E LAVORATORI AUTONOMI)
+AGENZIA DELLE ENTRATE
+DATA INIZIO
+DATA VARIAZIONE
+DATA CESSAZIONE
+INIZIO ATTIVITÀ 
+VARIAZIONE DATI
+CESSAZIONE ATTIVITÀ
+RICHIESTA DUPLICATO DEL CERTIFICATO DI PARTITA IVA
+1
+2 L
+3
+4
+PARTITA IVA
+PARTITA IVA
+QUADRO C
+TITOLARE
+Dati identificativi
+Attività di commercio
+elettronico
+Attestazione dei
+contribuenti minori
+e minimi
+INDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+COMUNE (senza abbreviazione)C.A.P.
+SCRITTURE
+CONTABILI
+PROVINCIA
+COGNOME NOME Ascione Salvatore
+COMUNE (o Stato Estero di nascita)
+AA9/7
+PARTITA IVA
+DESCRIZIONE ATTIVITÀCODICE ATTIVITÀ
+INDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+COMUNE (senza abbreviazione)C.A.P.
+SCRITTURE
+CONTABILI
+PROVINCIA
+Attività esercitata 
+e luogo di esercizio
+in caso di più attività
+indicare l’attività prevalente
+INDIRIZZO COMPLETO (CITTÀ, VIA O PIAZZA, NUMERO CIVICO)
+RISERVATO A SOGGETTO NON RESIDENTE
+STATO ESTERO NUMERO IDENTIFICAZIONE IVA STATO ESTERO
+CODICE FISCALE SCNSVT65T08F839A
+PROVINCIADATA DI NASCITA 08/12/1965
+CESSAZIONE
+C
+M
+AGRICOLTORI MONTANI
+Contribuenti minori
+Ai sensi dell’art. 3, comma 168, della legge
+n. 662/1996, si attesta di presumere di non
+superare nel corso dell’anno i limiti previsti
+dall’art. 3, comma 165, della legge citata
+Contribuenti minimi
+Ai sensi dell’art. 3, comma 176, della legge
+n. 662/1996, si attesta di presumere
+la sussistenza nel corso dell’anno dei requisiti
+previsti dall’art. 3, comma 171, della legge citata
+QUADRO D
+RAPPRESENTANTE
+CODICE FISCALE
+COGNOME OVVERO DENOMINAZIONE O RAGIONE SOCIALE
+DATA DI NASCITAPROV.COMUNE (o Stato estero) DI NASCITA
+CODICE
+CARICA CESSAZIONE
+C
+DATA INIZIO PROCEDIMENTONOME
+CODICE FISCALE DELLA SOCIETÀ RAPPRESENTANTE FISCALE
+Pagina n.
+CODICE FISCALE
+
+QUADRO E
+SEZIONE 1
+OPERAZIONI
+STRAORDINARIE
+TRASFORMAZIONI
+SOSTANZIALI
+SOGGETTIVE
+indicare la partita IVA
+(se ditta individuale)
+o il codice fiscale (se soggetto
+diverso) dei soggetti estinti
+o trasformati: vedi istruzioni
+CESSIONE E DONAZIONE D’AZIENDA
+AFFITTO DELL’UNICA AZIENDA
+Barrare la casella se il soggetto subentrante intende esercitare la facoltà di acquistare beni e servizi senza pagamento dell’i mposta a norma dell’art. 2,
+comma 2, della L. n. 28/1997
+1a
+CESSIONE E DONAZIONE DI RAMO D’AZIENDA2a
+REVOCA AFFITTO D’AZIENDA6
+MODIFICAZIONE DI SOCIETÀ IN DITTA INDIVIDUALE1b
+5
+PL
+QUADRO G
+INFORMAZIONI INERENTI
+LE ATTIVITÀ ESERCITATE
+SEZIONE 1 
+ALTRE ATTIVITÀ 
+ESERCITATE
+CONTABILITÀ
+SEPARATA
+VOLUME D’AFFARI
+PRESUNTO
+CODICE
+ATTIVITÀ DESCRIZIONE ATTIVITÀ
+A C
+A C
+A C
+A C
+TIPO 
+COMUNICAZIONE
+Barrare la casella “A” in caso di comunicazione di nuova attività 
+Barrare la casella “C” in caso di comunicazione di cessazione di attività 
+SEZIONE 2 
+ALTRI LUOGHI IN CUI 
+VENGONO ESERCITATE 
+LE ATTIVITÀ 
+E/O CONSERVATE 
+LE SCRITTURE CONTABILI
+Barrare la casella “A” in caso di comunicazione di nuova sede
+Barrare la casella “C” in caso di comunicazione di chiusura sede
+PARTITA IVA / CODICE FISCALE
+PARTITA IVA / CODICE FISCALE DEL LOCATORE
+PARTITA IVA / CODICE FISCALE
+PARTITA IVA / CODICE FISCALE
+PARTITA IVA / CODICE FISCALE
+PARTITA IVA / CODICE FISCALE
+PARTITA IVA / CODICE FISCALE
+SEZIONE 3
+AFFITTO D’AZIENDA
+SUCCESSIONE EREDITARIA1c
+QUADRO F
+SOGGETTI DEPOSITARI
+E LUOGHI DI 
+CONSERVAZIONE DELLE
+SCRITTURE CONTABILI
+INDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+COMUNE (senza abbreviazione)C.A.P. PROVINCIA
+CODICE FISCALE
+INDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+COMUNE (senza abbreviazione)C.A.P. PROVINCIA
+CODICE FISCALE
+A C
+TIPO 
+COMUNICAZIONE
+A C
+TIPO 
+COMUNICAZIONE
+LOCATORE
+ACQUISIZIONE
+DI AZIENDA IN AFFITTO4
+AFFITTUARIO
+MAGRICOLTORI MONTANI
+A C
+SCRITTURE
+CONTABILI
+TIPO
+SEDE
+INDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+A C
+TIPO
+SEDE
+A C
+TIPO
+SEDE
+C.A.P. PROVINCIACOMUNE
+SCRITTURE
+CONTABILIINDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+C.A.P. PROVINCIACOMUNE
+SCRITTURE
+CONTABILIINDIRIZZO COMPLETO (VIA O PIAZZA, NUMERO CIVICO, SCALA, INTERNO, PALAZZINA, ECC.)
+C.A.P. PROVINCIACOMUNE
+TIPO 
+COMUNICAZIONE
+TIPO 
+COMUNICAZIONE
+TIPO 
+COMUNICAZIONE
+Comunicazione ai fini dell’utilizzo del plafond trasferito (art. 8, quarto comma)
+SEZIONE 2
+CONFERIMENTO 
+CESSIONE O 
+DONAZIONE
+D’AZIENDA CON
+MANTENIMENTO
+DELLA PARTITA IVA
+Partita IVA o codice fiscale del conferitario, cessionario o donatario
+DA COMPILARE A CURA DEL CONFERENTE, CEDENTE O DONANTE
+DA COMPILARE A CURA DEL SOGGETTO BENEFICIARIO (cessionario, donatario, ecc.)
+Barrare la casella se è stato trasferito il beneficio di utilizzazione della facoltà di acquistare beni
+e servizi senza pagamento dell’imposta a norma dell’art. 2, comma 2, della L. n. 28/1997PL
+3
+Pagina n.
+CODICE FISCALE
+
+DELEGA
+ALLEGATI
+QUADRI COMPILATI
+E FIRMA DELLA
+DICHIARAZIONE
+Il sottoscritto dichiara di aver compilato i seguenti quadri
+DATA
+FIRMA DEL DICHIARANTE
+(barrare)A B C D E F G H
+DATA FIRMA DEL DICHIARANTE
+Il sottoscritto
+nato a il a presentare in sua vece il presente modello
+delega il Sig.
+N. iscrizione all’albo dei CAF
+Data dell’impegno
+Impegno a  presentare in via telematica la dichiarazione del contribuente predisposta dal soggetto che la trasmette
+annogiorno mese
+Impegno a  presentare in via telematica la dichiarazione predisposta dal contribuente 
+FIRMA DELL’INTERMEDIARIO
+IMPEGNO ALLA
+PRESENTAZIONE
+TELEMATICA
+RISERVATO
+ALL’INTERMEDIARIO
+Codice fiscale dell’intermediario
+CODICE FISCALE
+QUADRO H
+Presunzione di cessio-
+ne – rapporto di rap-
+presentanza art.1,
+comma 4,
+D.P.R. n. 441/1997
+Partita IVA o codice fiscale del rappresentante
+Totale
+Pagine
+I dati richiesti nella dichiarazione devono essere indicati obbligatoriamente per non incorrere in sanzioni di carattere ammini strativo e, in alcuni casi,
+di carattere penale. Secondo la legge n. 675 del 1996 (legge sulla privacy), tutti i dati dichiarati sono dati di natura privata. L’amministrazione si impe-
+gna a trattarli nel pieno rispetto delle norme. Le informazioni che riguardano il titolare, i responsabili e le modalità di tra ttamento dei dati, nonché i
+diritti esercitabili sui dati stessi sono consultabili all’interno delle istruzioni per la compilazione del modello.
+Pagina n.
+CODICE FISCALE

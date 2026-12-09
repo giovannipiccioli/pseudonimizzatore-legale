@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_6831/Autorizzazione%20acquisto%20di%20bene%20immobile.docx",
+  "source_sha256": "0d94ad61658d85d09045e3acc1268db2b1abe5e951148ed14e7cfd7ce19990e2",
+  "source_extracted_characters": 1879,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

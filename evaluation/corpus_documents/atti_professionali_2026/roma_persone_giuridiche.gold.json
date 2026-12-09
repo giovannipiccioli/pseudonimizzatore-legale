@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_5117/All.%202%20-%20Dichiarazione%20sostitutiva%20iscrizione%20registro%20persone%20giuridiche%20da%20compilare.docx",
+  "source_sha256": "4c7c4710e7ce537315bd87cadc8615597df5d91881b79f7116d702c63ce901fd",
+  "source_extracted_characters": 1159,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

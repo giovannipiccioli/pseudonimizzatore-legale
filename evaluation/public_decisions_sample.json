@@ -1,0 +1,875 @@
+{
+  "description": "Unannotated exploratory sample; paths are relative to the trib_data_unzipped directory.",
+  "selection": "Eight lowest SHA-256 filename hashes per listed source/year directory; UTF-8 files up to 500000 bytes.",
+  "config": {
+    "keep_roles": [
+      "giudice"
+    ]
+  },
+  "documents": [
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_Z18_4313_2021.txt",
+      "sha256": "5cf15dfae7af25f64fbf3d73f859de682ea4bd74d24bb3f0af9ad291606a6139",
+      "chars": 4754,
+      "replacements": 3,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_U13_411_2021.txt",
+      "sha256": "1ca045262175b427cdfbf2e921c0585df1751af49dc747dfb8b04959914af1ba",
+      "chars": 14343,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_V50_3243_2021.txt",
+      "sha256": "09b950eb183e186ef1fa77f4cef0fcfd46c317b139345ef36aa3324bef300208",
+      "chars": 10585,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_V10_6282_2021.txt",
+      "sha256": "3ab988db43ddba654e1abfa7713c87ee96d67597121de73895d942b6bf6e9200",
+      "chars": 13393,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_Z46_10216_2021.txt",
+      "sha256": "7be7d21e88879bc35528320d0622702585870640d7eda5b069eba313274330be",
+      "chars": 4964,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_Z46_10290_2021.txt",
+      "sha256": "45b02580e2fa21ce856666ebc29ae54eb34fe853f174e5be3dd202159485ff17",
+      "chars": 4368,
+      "replacements": 6,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_V22_1624_2021.txt",
+      "sha256": "ea297ebebacd7f996db6d171a8a63705723687d1b4b8b848138baaed846bfe8c",
+      "chars": 2475,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2021",
+      "path": "bdgt/scraping_bdgt_2021_txt_norm/Sentenza_V43_1067_2021.txt",
+      "sha256": "45a7709499f665e2d47dfbf73f3a3baf4e30cb316515b809d3c700abc135c12a",
+      "chars": 3937,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_V12_2651_2022.txt",
+      "sha256": "478f01be0e6075404215ab50f92a5a9f38dd4a14144b3677b2787caa879b2403",
+      "chars": 1862,
+      "replacements": 1,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_V40_4354_2022.txt",
+      "sha256": "f715e8394d4d5132498460aca2bfa65b1aa8f41f506c87331f190b7be780196f",
+      "chars": 2236,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_V22_1040_2022.txt",
+      "sha256": "125c3f27d3dd1341764cad12c2a790d103045088e71dc4b9f2561586f8a60f53",
+      "chars": 9386,
+      "replacements": 6,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_V40_1821_2022.txt",
+      "sha256": "a7c8085e616383f164eb902f4b605bdf033eb83d697f01718ed75cb942d3dd3b",
+      "chars": 4784,
+      "replacements": 9,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_Z31_199_2022.txt",
+      "sha256": "608ca434561f1c098f5cc5732359049b71d6d9b4145fb57f671fc9fa3a1261ff",
+      "chars": 2718,
+      "replacements": 2,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_U58_271_2022.txt",
+      "sha256": "bccf6097c5a2f0e6a5152a68aefaaf4b1c8967129877e8e75fbb7b41310541df",
+      "chars": 3171,
+      "replacements": 3,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_Z11_965_2022.txt",
+      "sha256": "eee6f09be8df4121f5f38883c9a72e75afbb456ededd37a335737a262e968ca6",
+      "chars": 5895,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2022",
+      "path": "bdgt/scraping_bdgt_2022_txt_norm/Sentenza_V31_1292_2022.txt",
+      "sha256": "ac4cfdaf2ccf6ca8153c87a5e79612b8fbea3d18f7c4e7eba0d7366ecb89f15b",
+      "chars": 5693,
+      "replacements": 4,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_V40_6841_2023.txt",
+      "sha256": "6c5f9f694d22b63c68c8038a9da498dc44ae1d45f37f5181016968c36443c249",
+      "chars": 3168,
+      "replacements": 3,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_Z31_416_2023.txt",
+      "sha256": "d08baebf1c62b9660ebcd5d650a67fe929b77adacbeb1af32f6c8a20feedffbb",
+      "chars": 9123,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 8
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_V10_1285_2023.txt",
+      "sha256": "8b8d7ac47ea222356abbb9a47c20320d8cc8842ce7a6184e5b299d6ac7096203",
+      "chars": 5334,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_V92_1137_2023.txt",
+      "sha256": "cd700f415134e01e7849109bdeec3cdfeb48b5953b7613b94f3e54e8b89d1665",
+      "chars": 7818,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_U91_453_2023.txt",
+      "sha256": "ae76f2073c126fcf53c34271f0023f4bc2d6f0378cd4e44949836b574b288832",
+      "chars": 12381,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_U91_11230_2023.txt",
+      "sha256": "9af819d854fd0ae891f92410b0338ccf357d005f1f43cfe92af4d00240274412",
+      "chars": 7986,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_V20_100_2023.txt",
+      "sha256": "a42b2f86daed5eeec63526fb20c2e8e8430e7e75fec05bc19d254ae33bfb56f8",
+      "chars": 2206,
+      "replacements": 4,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2023",
+      "path": "bdgt/scraping_bdgt_2023_txt_norm/Sentenza_V10_12222_2023.txt",
+      "sha256": "0e56bf3441bf03da3f5ecf3d8c6b22cb75bcc509481c6a80e427558f5a3ee782",
+      "chars": 30460,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 14
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V10_3606_2024.txt",
+      "sha256": "a71e17cd4e76c98f9686ff1a56fb9f5d2ece60aaf8795ccbeb29c2a7eea3782f",
+      "chars": 5197,
+      "replacements": 9,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V81_789_2024.txt",
+      "sha256": "b697f87e007440e659ca752abc294349cc91c11ddd8559135b2c81064cb0113e",
+      "chars": 7032,
+      "replacements": 4,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_U18_299_2024.txt",
+      "sha256": "1324f23044df7446909d94cbf48bb90b5b663982361e99aa18d0706675d5c7fb",
+      "chars": 8551,
+      "replacements": 9,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V28_189_2024.txt",
+      "sha256": "9dc07a9a7161891e615b7a85227744d4f811809bde649898965f87d6b7b4bd4e",
+      "chars": 21821,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_U91_4140_2024.txt",
+      "sha256": "ef2be7b4be9d043a27399984605914d33ef7533369cea487193ca8db225f719e",
+      "chars": 3077,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V81_156_2024.txt",
+      "sha256": "56cfd6b2fb3a3e1f824d04a98faa642f38851c983b2c1411cbccbc68f5a7d2b3",
+      "chars": 2414,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V10_15119_2024.txt",
+      "sha256": "664fb8d8496080c51405f6b425ea503b72b0cb669e047cd85c756b848c5d375c",
+      "chars": 4670,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2024",
+      "path": "bdgt/scraping_bdgt_2024_txt_norm/Sentenza_V70_2401_2024.txt",
+      "sha256": "36f568c87a963236e0bcf2dc8c07bf728549412bd0e5c69e128d39c16ef535b4",
+      "chars": 6365,
+      "replacements": 7,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_U74_178_2025.txt",
+      "sha256": "bd223f775e347dc8116b611b88f5aa2785ae764e4b1b58559941da2734cfb189",
+      "chars": 3544,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_V31_8168_2025.txt",
+      "sha256": "96756cf9625982f524b75515a3ebdac08c124fe055887d10fe45ffdc3ec605fa",
+      "chars": 9759,
+      "replacements": 6,
+      "status": "needs_review",
+      "findings": 8
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_Z37_3456_2025.txt",
+      "sha256": "ad5e13e4e8214438be5b123c975d6688765a9d686e1858b280cbac37aead70b7",
+      "chars": 11322,
+      "replacements": 5,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_Z18_5906_2025.txt",
+      "sha256": "cc07e4f7bb3b13f39ba5af5a388044d4ed6dafd89118a40d2b2d891359e10890",
+      "chars": 10192,
+      "replacements": 7,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_V10_10111_2025.txt",
+      "sha256": "55aeeba7bb3f99fb808537778e5f7305e9f3bb7d8e7668e6fefb004e4e5d0400",
+      "chars": 3544,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_U27_225_2025.txt",
+      "sha256": "5224438f36e67262533bb853a7e733a8b89b98ef6af3de42e9053d70530a2ce5",
+      "chars": 2506,
+      "replacements": 4,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_V31_4852_2025.txt",
+      "sha256": "c9f5b0fedb153e18f238bffee9a53ce866f5c050f5fcdd5433de265688ca7be9",
+      "chars": 9499,
+      "replacements": 7,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2025",
+      "path": "bdgt/scraping_bdgt_2025_txt_norm/Sentenza_V31_7270_2025.txt",
+      "sha256": "2da3ba1f35e749f18c06b2e89bdddbb7671d95598941f52a4f0e745a4373cbed",
+      "chars": 6981,
+      "replacements": 2,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_Z18_3530_2026.txt",
+      "sha256": "5b45106c0aa5f8479a85caa8954c36f95bc0c135e1decfb9b925e1e3d9f79fa9",
+      "chars": 6479,
+      "replacements": 3,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_U24_100_2026.txt",
+      "sha256": "0823e5f9b65013a62d62bb13d9ef9811e8e7893ecc2eaa055ff8e68657d4bc05",
+      "chars": 9130,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 7
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_V31_1549_2026.txt",
+      "sha256": "f1262dd0079511a9ef1801447edfff19c523f09fdb30824b544f1a1d12fc7cce",
+      "chars": 4013,
+      "replacements": 3,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_V10_11413_2026.txt",
+      "sha256": "8fbfa2536382ac4643ef2da9e66d566b5aa339f009a20c8632876d4a2fa668e2",
+      "chars": 1985,
+      "replacements": 1,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_V22_4223_2026.txt",
+      "sha256": "723521f32db2298efe10718325ee7bf255ad8a016b8574b98f23e571aca0bbdf",
+      "chars": 6168,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 11
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_U18_571_2026.txt",
+      "sha256": "a612f27ca9582155068b75b92f5d0b51fe02e45d1db110f2b94fe03cc71a23bd",
+      "chars": 16140,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_U91_5812_2026.txt",
+      "sha256": "2e750ecceb013a0c1f80d0b3397b635ce3f45237642b939c7c61fafaca3955c8",
+      "chars": 3994,
+      "replacements": 4,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "tax/2026",
+      "path": "bdgt/scraping_bdgt_2026_txt_norm/Sentenza_V16_93_2026.txt",
+      "sha256": "c6ff23c256d6ece7c973b408d25273cfbf057683719491a831eaede31557533d",
+      "chars": 44374,
+      "replacements": 16,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_25870CIV.txt",
+      "sha256": "3dd41a5494b135d382092943136199115aa66b976bfc8b259c3a7b4aeb87013a",
+      "chars": 1984,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_7292PEN.txt",
+      "sha256": "716f1c5e663b324f4b2feaa32960e13b7395734fa48e3f62c28c4a841fe0646a",
+      "chars": 6029,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_11228PEN.txt",
+      "sha256": "de55573f768ca9709faa878789c956316f3a744da74830c7a31d3610527f1309",
+      "chars": 6940,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_2479CIV.txt",
+      "sha256": "1e0c5509cb815685b477f99778a84c213bf2d8e8deafe19a07d2e2716fc1f521",
+      "chars": 3485,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_6277CIV.txt",
+      "sha256": "7221cb7d6a90785f52ab631e9ccc821fc14de06b308ebf924abbd78563956ef8",
+      "chars": 6687,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_4415CIV.txt",
+      "sha256": "95d5f5d9f302c04d2baba905128383ebc96820c8a99268689f5f492d4cb066fb",
+      "chars": 5583,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_33912PEN.txt",
+      "sha256": "eb9b99ff2b8de54084e1b27bb2a3c8d69a7277a768772d7744bf727478cef407",
+      "chars": 5630,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2010",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2010/ECLI_IT_CASS_2010_44483PEN.txt",
+      "sha256": "651aad24e70eb87b2b90928a368c5789aae999d19544920d111d83ea5aa5d1e7",
+      "chars": 1621,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_33629PEN.txt",
+      "sha256": "b560d359629da9d7b3fe1083d834643149674ecdbc1db1111b8069d038c27e61",
+      "chars": 7272,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_19481CIV.txt",
+      "sha256": "7cb650af4e4e2a9c4872f135e3f8782fee46d6a2e8a82802f07bba26e16bf959",
+      "chars": 1926,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_33844PEN.txt",
+      "sha256": "5697d56fcd9cb1b643e42d07618c766fb0fb1c6bd8669304ed0737675f917257",
+      "chars": 8533,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_21247CIV.txt",
+      "sha256": "91c92c32e7ff17a14f178a0e05abd80bf4d75e8c1e87b930114b3bcf07d16f95",
+      "chars": 12097,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_7940CIV.txt",
+      "sha256": "9261f359b7148740e236395d8326e6f0e2f0fc1511028281167d9e46a397d43c",
+      "chars": 13950,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_7060CIV.txt",
+      "sha256": "43ed8aa2a332bf5910b287e962b78ff4ce526aaa7a960435e06ee9476d6543ee",
+      "chars": 7076,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_34759PEN.txt",
+      "sha256": "19d8ab93b66a252283cd101611bcb78ec466ddc45a4a28ad061c55097e0dea6d",
+      "chars": 15094,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "cassation/2020",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2020/ECLI_IT_CASS_2020_9728PEN.txt",
+      "sha256": "dc05bf2ba7f664d60d4311c92cb9683419c500e3931bf39b3a1ba1e57d4cdbad",
+      "chars": 6725,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_41600PEN.txt",
+      "sha256": "7f20711be819901b2938a036ea69fe768e6bd7c49401c135ca9e1c5b20da7bfa",
+      "chars": 3450,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_4607PEN.txt",
+      "sha256": "d45148b74ba274268ebcd0c0dfaafca9e9940d759ebefea68882381dbefc4179",
+      "chars": 1838,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_808PEN.txt",
+      "sha256": "5024353eff3f758dd39730fcdebaa4f8903813bc0bb9038925789e9d0ca1bd29",
+      "chars": 2979,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_19261CIV.txt",
+      "sha256": "16c3ec80aa47cf95f9207107dbb32c58ca2ae7265bd3a21c0484e02fd39338ca",
+      "chars": 1168,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_31792PEN.txt",
+      "sha256": "1339684df1f6249c0482a25587cc7cca32590d99accdbebe5eea2c4049cf1794",
+      "chars": 21300,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 7
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_6085CIV.txt",
+      "sha256": "4b61b3412753dc9f740890e8a650b3a4b95f39c62c87aeb775e3b5f69e919d98",
+      "chars": 15255,
+      "replacements": 0,
+      "status": "passed_checks",
+      "findings": 0
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_12996PEN.txt",
+      "sha256": "e5d8e948937be0dd47866716b9467c3e92ba2a995e2ecfcabe0a4cb1ecd13515",
+      "chars": 4971,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "cassation/2024",
+      "path": "cassazione/cassazione_consolidated_txt_norm/2024/ECLI_IT_CASS_2024_44093PEN.txt",
+      "sha256": "2582818442a0dc5169f3bb8379e359707ad7d05fa047387abda951190d222340",
+      "chars": 4108,
+      "replacements": 0,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_375.txt",
+      "sha256": "d5c0a37b566faa208cf700c44b1590e211ba4d84c8f3f99f7b24d2f2fd98096d",
+      "chars": 8855,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_216.txt",
+      "sha256": "bafdb0bbb64493c391a1148c3e4c353933486c8505f2430e54a5ce3c5bf35dec",
+      "chars": 38750,
+      "replacements": 14,
+      "status": "needs_review",
+      "findings": 21
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_315.txt",
+      "sha256": "af91247c3682540e604fb3127d35f30d7e9144c1804cb09238952837f6067438",
+      "chars": 33426,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_232.txt",
+      "sha256": "be6792ede04b81c241a5433837621663b8449b8832975952a130accbfd401170",
+      "chars": 15382,
+      "replacements": 14,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_19.txt",
+      "sha256": "a27b7faa247dd797a0df15411c039728cea03851be52ba539e782601468f7bde",
+      "chars": 11910,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_184.txt",
+      "sha256": "f2644564c5ed3e7c60fe67224a8ccdba096d7869956420e73d2f2f50c80f8cdd",
+      "chars": 6514,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_48.txt",
+      "sha256": "68337dbe8caa9e95493f6e480a3aae62e2f93a4e40026e41244e7589be3c8d74",
+      "chars": 28506,
+      "replacements": 28,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "constitutional/2010",
+      "path": "corte_cost/corte_cost_txt_norm/2010/ECLI_IT_COST_2010_275.txt",
+      "sha256": "125e171a815578c838b80da7b1f890df823e153604a50476ee7e2ee9debb428a",
+      "chars": 5069,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_241.txt",
+      "sha256": "a2b067ecb8cd9212ab9d32e30e55b64c45d40f68ec5430aadd64358700a978ba",
+      "chars": 6526,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_222.txt",
+      "sha256": "c6ac6226ce9078824e903e34367c44805c3da193281f3fecdb89058653731432",
+      "chars": 26911,
+      "replacements": 15,
+      "status": "needs_review",
+      "findings": 7
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_211.txt",
+      "sha256": "425ce07f0145d42fa476c4c635dc72667d35d183778948a5dbb13a45b9f3425f",
+      "chars": 2330,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 1
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_4.txt",
+      "sha256": "65ab0b30b6f02a3d6eaf67819b688938a286080c4105ae6cbe9fe0d881134b68",
+      "chars": 67042,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 4
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_59.txt",
+      "sha256": "93db70492dee97018783519c20ad04d58f08dd11f5ed972e3faec9735bc0ffde",
+      "chars": 4866,
+      "replacements": 11,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_40.txt",
+      "sha256": "9fcc421afd7c86888314e22fba2251b1878262e13d26b64e313d55917163a277",
+      "chars": 22338,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 9
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_185.txt",
+      "sha256": "30c7422dca324cb4d9646e22e4f043ec52ee298b248a90c32ac31f00e3c2a0c2",
+      "chars": 24601,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "constitutional/2020",
+      "path": "corte_cost/corte_cost_txt_norm/2020/ECLI_IT_COST_2020_110.txt",
+      "sha256": "20b6fa21765d0d0a9af341101c4b1a43ec898bbd734fab130539f81130dfe267",
+      "chars": 11226,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 3
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_24.txt",
+      "sha256": "11a821bf7706e894bd19e155b8684c583ed1ffd043989e26d61b641e11341d8a",
+      "chars": 11447,
+      "replacements": 12,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_133.txt",
+      "sha256": "4327a09604b8f06689b92fbc1454aaffddc91ce54cc77350e9cf570741c79c28",
+      "chars": 76175,
+      "replacements": 15,
+      "status": "needs_review",
+      "findings": 10
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_172.txt",
+      "sha256": "49607e279f8179a21399f1a30b10e631226677685fc0d08bdcf2281065e1901e",
+      "chars": 38077,
+      "replacements": 14,
+      "status": "needs_review",
+      "findings": 6
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_99.txt",
+      "sha256": "aac95975e070f07d2274f1f9416c91e11fde1ac6d6c8552453bfbd33f34439c7",
+      "chars": 18962,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_126.txt",
+      "sha256": "cdd577553b16c5eaa0b0fa90671ff19c6922bebf0a7d1a3e81bfc17cc1854603",
+      "chars": 25630,
+      "replacements": 15,
+      "status": "needs_review",
+      "findings": 9
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_23.txt",
+      "sha256": "162796821ff3692f08d66c1f304a1ec4bcedb7a73808e432653688419ae3fa0a",
+      "chars": 11369,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 2
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_87.txt",
+      "sha256": "de9c57b3f6b29e296cc3c2bfeb24a9766cb2076b9cf7e42dc1e6c79702fd8f49",
+      "chars": 37783,
+      "replacements": 16,
+      "status": "needs_review",
+      "findings": 5
+    },
+    {
+      "stratum": "constitutional/2024",
+      "path": "corte_cost/corte_cost_txt_norm/2024/ECLI_IT_COST_2024_139.txt",
+      "sha256": "e6f59a36e4be274ecc8f26266f83fe2a7ccba41f200b83445f4fd93ec92d9f90",
+      "chars": 39013,
+      "replacements": 13,
+      "status": "needs_review",
+      "findings": 7
+    }
+  ]
+}

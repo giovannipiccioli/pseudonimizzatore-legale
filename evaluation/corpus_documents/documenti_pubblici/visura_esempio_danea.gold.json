@@ -1,0 +1,165 @@
+{
+  "source": "https://www.danea.it/public/Esempio%20visura%20ordinaria.pdf",
+  "family": "visura",
+  "note": "Full source including annexes or extracts; real person names and identifiers substituted. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "MALASPINA FERRUCCIO",
+    "MALASPINA",
+    "VIMERCATI ORTENSIA",
+    "VIMERCATI",
+    "ROCCHETTI BALDASSARRE",
+    "ROCCHETTI",
+    "FUMAGALLI ARISTIDE",
+    "FUMAGALLI",
+    "TAGLIAFERRI NICODEMO",
+    "TAGLIAFERRI",
+    "PICCININI GUALTIERO",
+    "PICCININI",
+    "AMEDEO DELLA ROVERE",
+    "DELLA ROVERE",
+    "DI BENEDETTO OSVALDO",
+    "DI BENEDETTO",
+    "MLSFRC71A14H501B",
+    "VMRRNS72A54H501J",
+    "RCCBDS73A14H501O",
+    "DBNSLD83A14H501C",
+    "14/01/1971",
+    "VIA IPPOLITO NIEVO 47"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "MALASPINA FERRUCCIO",
+        "MALASPINA"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "VIMERCATI ORTENSIA",
+        "VIMERCATI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "ROCCHETTI BALDASSARRE",
+        "ROCCHETTI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "FUMAGALLI ARISTIDE",
+        "FUMAGALLI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "TAGLIAFERRI NICODEMO",
+        "TAGLIAFERRI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "PICCININI GUALTIERO",
+        "PICCININI"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "AMEDEO DELLA ROVERE",
+        "DELLA ROVERE"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "persona",
+      "values": [
+        "DI BENEDETTO OSVALDO",
+        "DI BENEDETTO"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "MLSFRC71A14H501B"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "VMRRNS72A54H501J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "RCCBDS73A14H501O"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "persona",
+      "values": [
+        "DBNSLD83A14H501C"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "socio",
+      "values": [
+        "14/01/1971"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "socio",
+      "values": [
+        "VIA IPPOLITO NIEVO 47"
+      ]
+    }
+  ],
+  "shapes": {
+    "MALASPINA FERRUCCIO": "full-name",
+    "MALASPINA": "full-name",
+    "VIMERCATI ORTENSIA": "full-name",
+    "VIMERCATI": "full-name",
+    "ROCCHETTI BALDASSARRE": "full-name",
+    "ROCCHETTI": "full-name",
+    "FUMAGALLI ARISTIDE": "full-name",
+    "FUMAGALLI": "full-name",
+    "TAGLIAFERRI NICODEMO": "full-name",
+    "TAGLIAFERRI": "full-name",
+    "PICCININI GUALTIERO": "full-name",
+    "PICCININI": "full-name",
+    "AMEDEO DELLA ROVERE": "full-name",
+    "DELLA ROVERE": "full-name",
+    "DI BENEDETTO OSVALDO": "full-name",
+    "DI BENEDETTO": "full-name",
+    "MLSFRC71A14H501B": "cf",
+    "VMRRNS72A54H501J": "cf",
+    "RCCBDS73A14H501O": "cf",
+    "DBNSLD83A14H501C": "cf",
+    "14/01/1971": "birth-date",
+    "VIA IPPOLITO NIEVO 47": "address"
+  },
+  "must_keep": [
+    "Registro Imprese"
+  ]
+}

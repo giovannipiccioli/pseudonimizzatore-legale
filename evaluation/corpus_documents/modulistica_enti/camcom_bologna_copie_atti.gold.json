@@ -1,0 +1,68 @@
+{
+  "source": "https://www.bo.camcom.gov.it/sites/default/files/registro-imprese-e-albi/certificativisurecopieattielenchi/M%20RI%2010%20Richiesta%20copie%20atti.pdf",
+  "source_sha256": "1b3693490d63206a341b7da66f56b8abf636b1154106c80be73cdc2db070435f",
+  "source_extracted_characters": 2329,
+  "family": "modulistica_enti",
+  "note": "Camera di Commercio Bologna: Richiesta copie atti Registro Imprese. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. The real form uses a table; values were inserted at text labels.",
+  "config": {},
+  "must_remove": [
+    "Ascione Salvatore",
+    "Ascione",
+    "Salvatore",
+    "SCNSVT65T08F839A",
+    "Via Toledo 120",
+    "081 5563127",
+    "salvatore.ascione@example.test"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Ascione Salvatore",
+        "Ascione",
+        "Salvatore"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "SCNSVT65T08F839A"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Toledo 120"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "081 5563127"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "salvatore.ascione@example.test"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ascione Salvatore": "split-name",
+    "Ascione": "split-name",
+    "Salvatore": "split-name",
+    "SCNSVT65T08F839A": "cf",
+    "Via Toledo 120": "address",
+    "081 5563127": "phone",
+    "salvatore.ascione@example.test": "email"
+  },
+  "must_keep": [
+    "Registro Imprese"
+  ]
+}

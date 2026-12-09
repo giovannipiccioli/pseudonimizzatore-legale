@@ -1,0 +1,79 @@
+{
+  "source": "https://www.garanteprivacy.it/documents/10160/0/MODELLO%2Besercizio%2Bdiritti%2Bin%2Bmateria%2Bdi%2Bprotezione%2Bdei%2Bdati%2Bpersonali.pdf/af5f258d-5a81-0c82-6a45-2a06ac860ffb?version=2.0",
+  "source_sha256": "cdb4bae1f98f101d3af554e9ff189c6e004a7508ceebb769d50c7918bfc1f93a",
+  "family": "sintetici_fonti_2026",
+  "note": "Original fictional document inspired by this source document type; not an extract, reproduction or translation. All people, companies and case details are invented.",
+  "config": {},
+  "must_remove": [
+    "Salvatore Ascione",
+    "Fulvio Scardamaglia",
+    "SCNSVT65T08F839A",
+    "SCRFLV75S03A944X",
+    "salvatore.ascione@example.test",
+    "fulvio.scardamaglia@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "parte",
+      "values": [
+        "Salvatore Ascione"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "professionista",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "SCNSVT65T08F839A"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "salvatore.ascione@example.test"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "fulvio.scardamaglia@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "parte",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Salvatore Ascione": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "SCNSVT65T08F839A": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "salvatore.ascione@example.test": "email",
+    "fulvio.scardamaglia@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TEST-43/2026"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "https://www.poliziana.it/CU%202025%202026/Vademecum%20sul%20processo%20sportivo.pdf",
+  "family": "memoria",
+  "note": "Complete vademecum with the first memory form populated; other sample forms remain blank. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "BRCTTV68E12E730J",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "presidente",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "presidente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "presidente",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TRIBUNALE"
+  ]
+}

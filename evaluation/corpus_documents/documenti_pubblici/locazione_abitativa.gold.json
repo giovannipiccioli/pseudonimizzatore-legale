@@ -1,0 +1,102 @@
+{
+  "source": "https://www.avvocatoliverani.it/wp-content/uploads/2025/02/fac-simile-contratto-di-locazione-ad-uso-abitativo.pdf",
+  "family": "contratto",
+  "note": "Complete housing lease; repaired extraction whitespace and filled parties and identifiers. Original document converted to text; invented personal data.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Iolanda Sannino",
+    "BRCTTV68E12E730J",
+    "SNNLND67R70L259D",
+    "IT92R0306903496100000004127",
+    "Via Emilia Ponente 214",
+    "Parco Comola Ricci 98",
+    "12/05/1968",
+    "Lugo",
+    "30/10/1967",
+    "Torre del Greco"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "locatore",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "conduttore",
+      "values": [
+        "Iolanda Sannino"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "locatore",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "conduttore",
+      "values": [
+        "SNNLND67R70L259D"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "locatore",
+      "values": [
+        "IT92R0306903496100000004127"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "locatore",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "conduttore",
+      "values": [
+        "Parco Comola Ricci 98"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "locatore",
+      "values": [
+        "12/05/1968",
+        "Lugo"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "conduttore",
+      "values": [
+        "30/10/1967",
+        "Torre del Greco"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Iolanda Sannino": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SNNLND67R70L259D": "cf",
+    "IT92R0306903496100000004127": "iban",
+    "Via Emilia Ponente 214": "address",
+    "Parco Comola Ricci 98": "address",
+    "12/05/1968": "birth",
+    "Lugo": "birth",
+    "30/10/1967": "birth",
+    "Torre del Greco": "birth"
+  },
+  "must_keep": [
+    "Agenzia delle Entrate"
+  ]
+}

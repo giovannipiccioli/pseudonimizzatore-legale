@@ -1,0 +1,24 @@
+{
+  "source": "https://www.tribunale.roma.it/modulistica/Mod_1598_5116/All.%201%20-%20Dichiarazione%20sostitutiva%20iscrizione%20registro%20imprese%20societ%C3%A0%20commerciale%20da%20compilare.docx",
+  "source_sha256": "b6d14dac146728a684eb2a27379c29ac4f67dbd786d7798fa5bb2d4724779bb1",
+  "source_extracted_characters": 1888,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

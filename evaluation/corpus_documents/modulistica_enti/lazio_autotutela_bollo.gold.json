@@ -1,0 +1,77 @@
+{
+  "source": "https://www.regione.lazio.it/sites/default/files/modulistica/Obbligatoria-istanza-autotutela-tassa-automobilistica-10-08-2026.pdf",
+  "source_sha256": "ec6e4f9c60e7c9eff97a2399b60575464b0571d2f414158677c082148e85b149",
+  "source_extracted_characters": 9342,
+  "family": "modulistica_enti",
+  "note": "Regione Lazio: Istanza autotutela tassa automobilistica. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Legal-representative section filled using fictional details; other optional sections stay blank.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "12/05/1968",
+    "Lugo",
+    "Via Emilia Ponente n 214",
+    "051 2961847"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Ottavio Bracchetti",
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "12/05/1968"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Lugo"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Emilia Ponente n 214"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "051 2961847"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "split-name",
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "12/05/1968": "birth-date",
+    "Lugo": "birthplace",
+    "Via Emilia Ponente n 214": "address",
+    "051 2961847": "phone"
+  },
+  "must_keep": [
+    "D.P.R."
+  ]
+}

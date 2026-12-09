@@ -1,0 +1,24 @@
+{
+  "source": "https://www.unipa.it/dipartimenti/di.gi./specializzazioni/professionilegali/.content/documenti/Modello-Atto-di-citazione-.pdf",
+  "source_sha256": "a721881f43457079f8a151e4fe8812efa298466785ae541ba4e7c8484f29d49a",
+  "source_extracted_characters": 5084,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

@@ -7,6 +7,7 @@ person, never because of the words around it. Names are invented.
 """
 import pytest
 
+from pseudonimizzatore_legale import Config, anonymize
 from pseudonimizzatore_legale.verification import verify
 
 
@@ -115,3 +116,100 @@ def test_a_surname_of_a_kept_judge_is_left_after_the_titles_judges_carry():
 def test_a_name_already_reported_as_a_name_keeps_that_report():
     assert reported("la sig.ra Alice Castello") == ["Alice Castello"]
     assert titled("la sig.ra Alice Castello") == []
+
+
+# ── the headings of tax acts ──────────────────────────────────────────────────────────
+# A client's file opens with one: an avviso, a cartella, a verbale, an istanza. Reported
+# as a possible name, it would hold nearly every such file for review.
+
+VAULT = dict(roles=True, companies=True, keep_roles=("giudice",))
+
+
+@pytest.mark.parametrize("heading", [
+    "AVVISO DI ACCERTAMENTO n. TMB0301234/2024",
+    "AVVISO DI ACCERTAMENTO E DI IRROGAZIONE DELLE SANZIONI",
+    "AVVISO DI ACCERTAMENTO ESECUTIVO",
+    "AVVISO DI LIQUIDAZIONE DELL'IMPOSTA ED IRROGAZIONE DELLE SANZIONI",
+    "AVVISO DI RETTIFICA E LIQUIDAZIONE",
+    "AVVISO DI INTIMAZIONE",
+    "AVVISO DI ADDEBITO",
+    "AVVISO ISCRIZIONE IPOTECARIA",
+    "CARTELLA DI PAGAMENTO n. 11720240012345678000",
+    "INTIMAZIONE DI PAGAMENTO",
+    "INGIUNZIONE FISCALE",
+    "COMUNICAZIONE PREVENTIVA DI ISCRIZIONE IPOTECARIA",
+    "ESTRATTO DI RUOLO",
+    "RELATA DI NOTIFICA",
+    "ATTO DI CONTESTAZIONE DELLE SANZIONI",
+    "ATTO DI IRROGAZIONE DELLE SANZIONI",
+    "PROCESSO VERBALE DI CONSTATAZIONE",
+    "COMUNICAZIONE DI IRREGOLARITÀ",
+    "INVITO AL CONTRADDITTORIO",
+    "SCHEMA DI ATTO",
+    "RICHIESTA DI DOCUMENTI",
+    "ISTANZA DI ACCERTAMENTO CON ADESIONE",
+    "ISTANZA DI AUTOTUTELA",
+    "ISTANZA DI RIMBORSO",
+    "DINIEGO DI RIMBORSO",
+    "DEFINIZIONE AGEVOLATA",
+    "RICORSO CON ISTANZA DI SOSPENSIONE",
+    "RICORSO PER L'ANNULLAMENTO",
+    "PROPOSTA DI MEDIAZIONE",
+    "MEMORIA ILLUSTRATIVA",
+    "PRIMA MEMORIA INTEGRATIVA",
+    "CONTRODEDUZIONI DELL'UFFICIO",
+    "ATTO DI APPELLO",
+    "VERBALE DI UDIENZA E DI CONCILIAZIONE",
+    "ECCEZIONE DI PRESCRIZIONE",
+    "PERIODO D'IMPOSTA 2019",
+    "IRPEF ADDIZIONALE REGIONALE ADDIZIONALE COMUNALE",
+    "TASSE AUTOMOBILISTICHE",
+    "RIEPILOGO DEGLI IMPORTI DOVUTI",
+    "MODALITÀ DI PAGAMENTO",
+    "RESPONSABILE DEL PROCEDIMENTO",
+])
+def test_the_heading_of_a_tax_act_passes_the_checks(heading):
+    _, report = anonymize(heading + "\n", Config(**VAULT))
+    assert report.replacements == 0
+    assert report.status == "passed_checks", report.residuals
+
+
+@pytest.mark.parametrize("text, expected", [
+    # on the next line, after it, or after a field label the replacing patterns do not read
+    ("AVVISO DI ACCERTAMENTO\nErmanno Bortolami", ["Ermanno Bortolami"]),
+    ("CARTELLA DI PAGAMENTO intestata a Ermanno Bortolami", ["Ermanno Bortolami"]),
+    ("Intestatario: BORTOLAMI ERMANNO", ["BORTOLAMI ERMANNO"]),
+    # on the same line the heading and the surname are one phrase, still reported
+    ("AVVISO DI ACCERTAMENTO Bortolami Ermanno", ["AVVISO DI ACCERTAMENTO Bortolami"]),
+    # a particle still makes a surname of a word of the layout
+    ("ATTO DI APPELLO\nDel Giudice Ottavio", ["Del Giudice Ottavio"]),
+    # a surname that is the word of a tax act, next to a first name
+    ("Ottavio Ricorso", ["Ottavio Ricorso"]),
+    ("RICORSO OTTAVIO", ["RICORSO OTTAVIO"]),
+])
+def test_a_name_next_to_the_heading_of_a_tax_act_is_still_reported(text, expected):
+    assert reported(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("difeso dall'avv. Cartella", ["Cartella"]),
+    ("il sig. Verbale ha presentato ISTANZA DI RIMBORSO", ["Verbale"]),
+    ("la signora Memoria", ["Memoria"]),
+])
+def test_a_surname_that_is_the_word_of_a_tax_act_is_reported_after_a_title(text, expected):
+    assert titled(text) == expected
+
+
+def test_a_person_named_like_a_tax_act_is_caught_when_a_cue_announces_them():
+    # a party cue: replaced, and the heading on the same page does not hold the file
+    output, report = anonymize(
+        "Il ricorrente Ottavio Ricorso impugna la CARTELLA DI PAGAMENTO n. "
+        "11720240012345678000.\n", Config(**VAULT))
+    assert "Ricorso" not in output and report.replacements == 1
+    assert report.status == "passed_checks"
+    # a title the replacing patterns do not read: the file is held, for that surname alone
+    output, report = anonymize(
+        "AVVISO DI ACCERTAMENTO n. TMB0301234/2024\n"
+        "Il contribuente Ermanno Bortolami, difeso dall'avv. Cartella.\n", Config(**VAULT))
+    assert report.status == "needs_review"
+    assert [item.text for item in report.residuals] == ["Cartella"]

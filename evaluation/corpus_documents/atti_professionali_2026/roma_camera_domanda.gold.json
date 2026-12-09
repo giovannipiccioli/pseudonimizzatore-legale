@@ -1,0 +1,36 @@
+{
+  "source": "https://www.rm.camcom.it/moduli/downloadFile.php?file=oggetto_modulistica%2F26261032340O__ODomanda+di+Mediazione++%281%29.pdf",
+  "source_sha256": "6f5f3abc0e4fec27216631571cb5f9b5773712da0d0cfc693f9153f00b9ea80c",
+  "source_extracted_characters": 7929,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio",
+    "Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio",
+        "Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio": "split-name",
+    "Scardamaglia": "split-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

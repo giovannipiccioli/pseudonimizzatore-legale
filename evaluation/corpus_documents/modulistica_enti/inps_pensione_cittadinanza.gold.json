@@ -1,0 +1,66 @@
+{
+  "source": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20100%20del%2005-07-2019_Allegato%20n%201.pdf",
+  "source_sha256": "526118b0511c318da8f6ab2d2f2c290db798a26fba4803e360c7d8fd67ed8f09",
+  "source_extracted_characters": 41735,
+  "family": "modulistica_enti",
+  "note": "INPS: Domanda reddito/pensione di cittadinanza; storico. Full source text with invented data inserted into existing extracted fields; not a reproduction of filled-PDF text extraction. Historical INPS form. Frontend rejects its encrypted PDF; empty-password extraction was used.",
+  "config": {},
+  "must_remove": [
+    "Bracchetti",
+    "Ottavio",
+    "BRCTTV68E12E730J",
+    "12/05/1968",
+    "Lugo",
+    "Via Emilia Ponente      214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "richiedente",
+      "values": [
+        "Bracchetti",
+        "Ottavio"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "richiedente",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "12/05/1968"
+      ]
+    },
+    {
+      "kind": "birth",
+      "role": "richiedente",
+      "values": [
+        "Lugo"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "richiedente",
+      "values": [
+        "Via Emilia Ponente      214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Bracchetti": "split-name",
+    "Ottavio": "split-name",
+    "BRCTTV68E12E730J": "cf",
+    "12/05/1968": "birth-date",
+    "Lugo": "birthplace",
+    "Via Emilia Ponente      214": "address"
+  },
+  "must_keep": [
+    "INPS",
+    "D.P.R."
+  ]
+}

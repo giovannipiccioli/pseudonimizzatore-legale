@@ -11,7 +11,7 @@ from dataclasses import replace
 
 from .config import Config
 from .labels import role_key
-from .model import Candidate, Decision, person_key
+from .model import AMBIGUOUS_ALIAS_SOURCE, Candidate, Decision, person_key
 
 # Higher priority wins a contested span. These values describe evidence strength, not
 # detector execution order. A reviewer's explicit edit outranks every detector.
@@ -46,7 +46,7 @@ def apply_person_policy(candidates: list[Candidate], people: dict[tuple, dict],
                 proposed.append(replace(candidate, protection="category",
                                         reason="person names kept by policy"))
                 continue
-        if (mention.kind == "PERSON" and candidate.value and mention.source != "alias:ambiguous"
+        if (mention.kind == "PERSON" and candidate.value and mention.source != AMBIGUOUS_ALIAS_SOURCE
                 and "conflict:judicial_role" not in mention.source):
             person = people.get(person_key(candidate.value), {})
             keep = person.get("action") == "keep" or (
@@ -60,10 +60,8 @@ def apply_person_policy(candidates: list[Candidate], people: dict[tuple, dict],
     return proposed
 
 
-def resolve(candidates: list[Candidate], length: int, config, *,
-            warnings: list[str] | None = None) -> list[Decision]:
-    """Apply policy, then select one non-overlapping action for each character."""
-    eligible = [candidate for candidate in candidates if _enabled(candidate, config)]
+def _protect_complete_private_names(eligible, warnings):
+    """A reviewer-confirmed private full name wins over a shorter keep."""
     if any(c.protection == "person" for c in eligible):
         # A confirmed identity can invalidate a shorter keep. A detector alone
         # can overrun a name, for example by reading GENERALE as part of it.
@@ -86,6 +84,11 @@ def resolve(candidates: list[Candidate], length: int, config, *,
                         if c in blocked else c for c in eligible]
             if warnings is not None:
                 warnings.append("a person keep matched inside a longer private name")
+    return eligible
+
+
+def _protect_complete_entities(eligible, warnings):
+    """Do not let a partial saved literal expose the rest of an entity."""
     # A saved literal may straddle the boundary of a longer detected identifier.
     # Let the complete identifier win so redacting one word never exposes the rest.
     requested = [c for c in eligible if c.priority == PRI_USER]
@@ -105,6 +108,15 @@ def resolve(candidates: list[Candidate], length: int, config, *,
             eligible = [c for c in eligible if c not in blocked]
             if warnings is not None:
                 warnings.append("skipped a partial match to preserve a longer detected entity")
+    return eligible
+
+
+def resolve(candidates: list[Candidate], length: int, config, *,
+            warnings: list[str] | None = None) -> list[Decision]:
+    """Apply policy, then select one non-overlapping action for each character."""
+    eligible = [candidate for candidate in candidates if _enabled(candidate, config)]
+    eligible = _protect_complete_private_names(eligible, warnings)
+    eligible = _protect_complete_entities(eligible, warnings)
     eligible.sort(
         key=lambda candidate: (
             -candidate.priority,

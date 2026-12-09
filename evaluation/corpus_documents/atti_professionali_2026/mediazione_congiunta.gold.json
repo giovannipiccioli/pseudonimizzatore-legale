@@ -1,0 +1,36 @@
+{
+  "source": "https://www.ss.camcom.it/sites/default/files/contenuto_redazione/modulistica/allegati/7_MODULO_MEDIAZIONE_CONGIUNTA__0.pdf",
+  "source_sha256": "3cae5c070335a3dce3d6073b53b7ac76036b5a8a7e02d29d694e0dccfe46701c",
+  "source_extracted_characters": 21820,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio",
+    "Scardamaglia",
+    "SCRFLV75S03A944X"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio",
+        "Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio": "split-name",
+    "Scardamaglia": "split-name",
+    "SCRFLV75S03A944X": "cf"
+  },
+  "must_keep": []
+}

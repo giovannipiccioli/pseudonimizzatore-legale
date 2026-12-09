@@ -1,0 +1,72 @@
+{
+  "source": "https://www.acea.it/content/dam/acea-corporate/pdf/en/governance/articles-of-association/verbale-assemblea-straordinaria.pdf",
+  "source_sha256": "1ce01db1fdc20ff97273c81aefa86ff7037bff0f756081530ae9faba62fb25c5",
+  "source_extracted_characters": 36708,
+  "family": "atti_professionali_2026",
+  "fixture_mode": "synthetic",
+  "note": "Independently written fictional document inspired by the source type; not an extract, reproduction, OCR transcription or anonymized original.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "Fulvio Scardamaglia",
+    "BRCTTV68E12E730J",
+    "SCRFLV75S03A944X",
+    "ottavio.bracchetti@example.test",
+    "Via Emilia Ponente 214"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "parte",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "name",
+      "role": "professionista",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "professionista",
+      "values": [
+        "SCRFLV75S03A944X"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "parte",
+      "values": [
+        "ottavio.bracchetti@example.test"
+      ]
+    },
+    {
+      "kind": "address",
+      "role": "parte",
+      "values": [
+        "Via Emilia Ponente 214"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "Fulvio Scardamaglia": "full-name",
+    "BRCTTV68E12E730J": "cf",
+    "SCRFLV75S03A944X": "cf",
+    "ottavio.bracchetti@example.test": "email",
+    "Via Emilia Ponente 214": "address"
+  },
+  "must_keep": [
+    "TEST-42/2026"
+  ]
+}

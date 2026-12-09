@@ -1,0 +1,24 @@
+{
+  "source": "https://www.commercialisticagliari.it/files/OSSERVAZIONI%20E%20RICHIESTE%20SUL%20PROCESSO%20VERBALE%20DI%20CONSTATAZIONE.pdf",
+  "source_sha256": "854eba01f57bb774daa3ff9350f659e0da91d0393143bcfefb8307900b3b2824",
+  "source_extracted_characters": 1196,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

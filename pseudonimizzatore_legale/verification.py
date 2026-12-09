@@ -24,6 +24,9 @@ _PRIVATE_PERSON_CUE = re.compile(
     rf"({P.FULL_NAME})"
 )
 
+# The rest of a generated tag after its first word: "_1", "_A", "_nascita_1", "_nascita_A".
+_TAG_REST = r"(?:_\p{L}+)*_(?:\d+|[A-Z]+)(?![\p{L}\d])"
+
 _ALREADY_ANONYMIZED = re.compile(
     r"\(?[Oo]missis\)?|\bOMISSIS\b|\b\p{Lu}\.\s?\p{Lu}\.(?:\s?\p{Lu}\.)?"
     r"(?![\p{L}])"
@@ -60,9 +63,27 @@ _FUNCTION_WORDS = frozenset(
 #: The ones that can open a surname: "Del Giudice", "Lo Strano", "Dall'Aglio".
 _SURNAME_PARTICLES = frozenset(
     "de di da d del dello della dei degli delle dal dalla dall dell lo la le li".split())
+#: The words of the headings of tax acts and of the steps of a tax proceeding: "AVVISO DI
+#: ACCERTAMENTO", "CARTELLA DI PAGAMENTO", "PROCESSO VERBALE DI CONSTATAZIONE", "ISTANZA
+#: DI ACCERTAMENTO CON ADESIONE", "PERIODO D'IMPOSTA". A client's file opens with one far
+#: more often than a decision does. No surname ends with one of them, so a heading cut
+#: after an "e" ("E DI IRROGAZIONE DELLE SANZIONI") goes too. Left out because they are
+#: surnames or first names: "atti" (Degli Atti), "fermo", "maggiore", "iva", "tari", "tasi".
+_TAX_ACT_WORDS = frozenset("""
+avviso avvisi accertamento accertamenti liquidazione rettifica cartella cartelle pagamento
+intimazione ingiunzione addebito preavviso iscrizione ipotecaria ipoteca pignoramento
+estratto ruolo atto contestazione irrogazione sanzione sanzioni contestuale esecutivo
+comunicazione irregolarità invito contraddittorio schema questionario richiesta documenti
+verbale constatazione relata notifica istanza adesione autotutela definizione agevolata
+ricorso reclamo mediazione conciliazione proposta memoria illustrativa integrativa
+controdeduzioni appello sospensione annullamento prescrizione rimborso diniego provvedimento
+eccezione dichiarazione imposta imposte tassa tasse automobilistiche addizionale comunale
+fiscale preventiva tributo tributi irpef ires irap imu periodo determinazione riepilogo
+importi dovuto dovuti totale modalità responsabile procedimento
+""".split())
 #: Courtesy titles, procedural roles and the words of a court's headings and signature
 #: blocks, besides the section headings and roles the scan already knows.
-_LAYOUT_WORDS = P.SECTION_HEADING_TOKENS | frozenset("""
+_LAYOUT_WORDS = P.SECTION_HEADING_TOKENS | _TAX_ACT_WORDS | frozenset("""
 dott prof avv sig sigra signor signore signora egr egregio gentile spett gent ing geom rag arch
 sezione sezioni prima seconda terza quarta quinta sesta settima ottava nona decima
 secondo terzo quarto quinto sesto settimo ottavo bis ter quater unite riunite
@@ -90,9 +111,11 @@ def _not_a_name(value: str, output: str, end: int) -> bool:
     """Whether the capitalised phrase ``output[..end]`` cannot be a person.
 
     * It is made only of articles, prepositions, titles, roles and heading words ("Il
-      Presidente", "Sezione Terza", "IN NOME DEL POPOLO"). A phrase that opens with a
-      surname particle and ends with a plain word stays: "Del Giudice" is a person. One
-      that ends with a particle, like "DI PRIMO GRADO DI", is the slice of a heading.
+      Presidente", "Sezione Terza", "IN NOME DEL POPOLO", "CARTELLA DI PAGAMENTO"). A
+      phrase that opens with a surname particle and ends with a plain word stays: "Del
+      Giudice" is a person. One that ends with a particle, like "DI PRIMO GRADO DI", or
+      with the word of a tax act, like "DI IRROGAZIONE DELLE SANZIONI", is the slice of a
+      heading.
     * A legal form follows it ("Nautica Brancaleone S.n.c.").
     * It is a comune ("Reggio Calabria", "Alessandria AL"), unless its first word is a
       first name: "Alice Castello" may be a person.
@@ -101,7 +124,8 @@ def _not_a_name(value: str, output: str, end: int) -> bool:
     if not words:
         return True
     if all(word in _closed_words() for word in words):
-        return words[0] not in _SURNAME_PARTICLES or words[-1] in _FUNCTION_WORDS
+        return (words[0] not in _SURNAME_PARTICLES
+                or words[-1] in _FUNCTION_WORDS | _TAX_ACT_WORDS)
     if _COMPANY_AFTER.match(output, end):
         return True
     town = {place_key(_PROVINCE.sub("", value)), place_key(value)} & comuni()
@@ -174,7 +198,7 @@ def verify(
         if kind == "PERSON" and _contained((start, end), protected):
             return
         text = output[start:end]
-        if not text or re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ]+_\d+", text):
+        if not text or re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ]+_(?:\d+|[A-Z]+)", text):   # a tag
             return
         findings[(start, end, kind)] = ResidualFinding(
             start=start,
@@ -222,8 +246,9 @@ def verify(
         if _ALREADY_ANONYMIZED.search(value):
             continue
         # FULL_NAME stops at the underscore in a generated tag and can otherwise read
-        # "La Ricorrente_1" as the two-token name "La Ricorrente".
-        if re.match(r"(?:_\p{L}+)*_\d+", output[match.end(1):]):
+        # "La Ricorrente_1" as the two-token name "La Ricorrente", or "P.IVA IVA_A" as
+        # "IVA IVA". Tags end in digits, or capitals with Config(letter_tags=True).
+        if re.match(_TAG_REST, output[match.end(1):]):
             continue
         if (P.INSTITUTION_HEAD.search(value) or P.ORG_HEAD.search(value)
                 or P.COMPANY_SUFFIX_RE.search(value) or P.STREET_HEAD.match(value)
@@ -244,14 +269,16 @@ def verify(
     judges = {token.casefold() for start, end in protected
               for token in re.findall(r"\p{L}{3,}", output[start:end])}
     for match in _TITLE_NAME.finditer(output):
-        if re.match(r"(?:_\p{L}+)*_\d+", output[match.end(1):]):
+        if re.match(_TAG_REST, output[match.end(1):]):
             continue
         if _ALREADY_ANONYMIZED.search(match.group(1)) or P.ROLE_ADJECTIVE_AT.match(match.group(1)):
             continue
         # The name ends where a role or a heading word begins ("Mario Verdi Presidente").
+        # Not at the word of a tax act: after a title it is a surname ("avv. Cartella").
         end = match.end(1)
         for word in re.finditer(r"\S+", match.group(1)):
-            if word.group(0).casefold().strip(".,;:") in _closed_words() | P.SECTION_HEADING_TOKENS:
+            if word.group(0).casefold().strip(".,;:") in (
+                    (_closed_words() - _TAX_ACT_WORDS) | P.SECTION_HEADING_TOKENS):
                 end = match.start(1) + word.start()
                 break
         start = match.start(1)

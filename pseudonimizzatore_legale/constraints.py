@@ -7,11 +7,19 @@ from dataclasses import dataclass, replace
 
 import regex as re
 
-from .labels import DATA_PREFIXES, ROLE_PREFIXES, role_key
-from .model import Candidate, Decision, Mention, person_key
+from .labels import DATA_PREFIXES, RESERVED, ROLE_PREFIXES, role_key
+from .model import AMBIGUOUS_ALIAS_SOURCE, Candidate, Decision, Mention, person_key
 from .patterns import NAME_GAP
 from .policy import PRI_USER
 from .text import normalize_quotes
+
+# Previously pseudonymized documents may already contain our standard tags. Do not
+# allocate one of those tags to a newly found entity: it could identify someone else.
+_SOURCE_TAG = re.compile(
+    r"(?<!\w)(?P<prefix>" + "|".join(re.escape(p) for p in sorted(RESERVED, key=len, reverse=True))
+    + r")_(?P<suffix>\d+|[A-Z]+)(?!\w)", re.I
+)
+_TAG_PREFIX = {prefix.casefold(): prefix for prefix in RESERVED}
 
 
 @dataclass(frozen=True)
@@ -70,6 +78,15 @@ def _fields(row: dict, allowed: set[str]) -> None:
         raise ValueError(f"unknown state fields: {sorted(unknown)}")
 
 
+def _letters(number: int) -> str:
+    """1 → A, 26 → Z, 27 → AA, as spreadsheet columns are named."""
+    text = ""
+    while number:
+        number, rest = divmod(number - 1, 26)
+        text = chr(ord("A") + rest) + text
+    return text
+
+
 class ReviewState:
     """A private working copy, indexed for matching and numbering during one run."""
 
@@ -126,6 +143,11 @@ class ReviewState:
                 raise ValueError(f"duplicate {field}: {value}")
             used.add(value)
 
+    def reserve_source_tags(self, text: str) -> None:
+        """Avoid reusing standard placeholders already present in the source."""
+        self._tags.update(f"{_TAG_PREFIX[match['prefix'].casefold()]}_{match['suffix'].upper()}"
+                          for match in _SOURCE_TAG.finditer(text))
+
     def _read_entity(self, row, person):
         field = "name" if person else "value"
         category = "role" if person else "type"
@@ -153,10 +175,10 @@ class ReviewState:
         self._reserve(row, "id", self._ids)
         self._reserve(row, "placeholder", self._tags)
 
-    def _number(self, prefix, used):
+    def _number(self, prefix, used, letters=False):
         while True:
             self._counters[prefix] += 1
-            value = f"{prefix}{self._counters[prefix]}"
+            value = prefix + (_letters(self._counters[prefix]) if letters else str(self._counters[prefix]))
             if value not in used:
                 used.add(value)
                 return value
@@ -211,7 +233,7 @@ class ReviewState:
         for candidate in candidates:
             key = person_key(candidate.value or "")
             owners = aliases.get(key, ())
-            if (candidate.mention.kind == "PERSON" and candidate.mention.source != "alias:ambiguous"
+            if (candidate.mention.kind == "PERSON" and candidate.mention.source != AMBIGUOUS_ALIAS_SOURCE
                     and key not in self.people and len(owners) == 1):
                 row = self.by_id[next(iter(owners))]
                 candidate = replace(candidate, mention=replace(candidate.mention, role=row["role"]),
@@ -246,7 +268,7 @@ class ReviewState:
                 ambiguous = True
             for match in pattern.finditer(text):
                 if ambiguous:
-                    yield Candidate(Mention(match[0], *match.span(), source="alias:ambiguous",
+                    yield Candidate(Mention(match[0], *match.span(), source=AMBIGUOUS_ALIAS_SOURCE,
                                             full_name=False), PRI_USER, "Nominativo", match[0])
                     continue
                 person = "name" in row
@@ -294,7 +316,7 @@ class ReviewState:
                 prefix = ROLE_PREFIXES.get(row["role"], "Nominativo") if config.roles else "Nominativo"
             else:
                 prefix = DATA_PREFIXES.get(row.get("type", "dato"), "Dato")
-            row["placeholder"] = self._number(prefix + "_", self._tags)
+            row["placeholder"] = self._number(prefix + "_", self._tags, config.letter_tags)
         return row["placeholder"]
 
     def apply_occurrences(self, text, decisions, config):

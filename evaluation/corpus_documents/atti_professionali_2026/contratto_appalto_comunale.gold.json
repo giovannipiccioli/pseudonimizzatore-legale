@@ -1,0 +1,24 @@
+{
+  "source": "https://www.comune.costigliolesaluzzo.cn.it/cgi-bin/agc/0914202111496_COMUNE_DI_COSTIGLIOLE_SALUZZO.pdf",
+  "source_sha256": "e120ad4cb04ad86dad67c6cd44fa692ff3bac758617bbb228b99d28e3d9d26a4",
+  "source_extracted_characters": 28298,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Fulvio Scardamaglia"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Fulvio Scardamaglia"
+      ]
+    }
+  ],
+  "shapes": {
+    "Fulvio Scardamaglia": "full-name"
+  },
+  "must_keep": []
+}

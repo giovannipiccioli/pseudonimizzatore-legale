@@ -1,0 +1,24 @@
+{
+  "source": "https://www.comune.san-dorligo-della-valle.ts.it/media/files/md/032004/contratto_di_servizio_standard.pdf",
+  "source_sha256": "93a9387297f4211d1fdd0b9687bd229ad339ee5b523f5b3215c56da008c656e5",
+  "source_extracted_characters": 29027,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

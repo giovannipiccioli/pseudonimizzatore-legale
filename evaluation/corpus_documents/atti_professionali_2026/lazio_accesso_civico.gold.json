@@ -1,0 +1,24 @@
+{
+  "source": "https://www.regione.lazio.it/sites/default/files/2026-05/Modulo-Istanza-Accesso-Civico-26052026.pdf",
+  "source_sha256": "be70434f78277dcbfd7e48737df42be88f0b87f804d1d4a29d508065e762e63d",
+  "source_extracted_characters": 7097,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name"
+  },
+  "must_keep": []
+}

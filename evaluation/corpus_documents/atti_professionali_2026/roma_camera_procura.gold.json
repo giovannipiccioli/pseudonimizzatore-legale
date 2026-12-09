@@ -1,0 +1,33 @@
+{
+  "source": "https://www.rm.camcom.it/moduli/downloadFile.php?file=oggetto_modulistica%2F262671020010O__OModello+procura+speciale+sostanziale_sett.+2026.doc.docx",
+  "source_sha256": "8401dc4b522a0cabc41ee65c068aae902e690d4ad0885525cd6827c4a4d9ae4a",
+  "source_extracted_characters": 4155,
+  "family": "atti_professionali_2026",
+  "note": "Complete source text, with an invented person inserted into an identified party field. Other fields and source names remain as published; annotations are not exhaustive.",
+  "config": {},
+  "must_remove": [
+    "Ottavio Bracchetti",
+    "BRCTTV68E12E730J"
+  ],
+  "must_remove_entities": [
+    {
+      "kind": "name",
+      "role": "person",
+      "values": [
+        "Ottavio Bracchetti"
+      ]
+    },
+    {
+      "kind": "identifier",
+      "role": "person",
+      "values": [
+        "BRCTTV68E12E730J"
+      ]
+    }
+  ],
+  "shapes": {
+    "Ottavio Bracchetti": "full-name",
+    "BRCTTV68E12E730J": "cf"
+  },
+  "must_keep": []
+}

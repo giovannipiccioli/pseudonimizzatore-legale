@@ -38,6 +38,7 @@ import regex as re
 
 from . import patterns as P
 from .labels import RESERVED
+from .merging import PersonMerger
 from .model import Entity, Mention
 from .text import normalize_quotes
 
@@ -108,10 +109,6 @@ def sigle() -> frozenset[str]:
     return frozenset(json.loads(data)["sigle"])
 
 
-#: Roles in priority order — a person seen both as party and as counsel is a party.
-_ROLE_RANK = {"Ricorrente": 0, "Resistente": 1, "Difensore": 2, "Nominativo": 3}
-
-
 def _clean(name: str) -> str:
     return re.sub(r"\s+", " ", name).strip(" .,;:-–'’\n\t")
 
@@ -155,10 +152,10 @@ def rare_tokens(name: str, min_len: int) -> list[str]:
 
 
 class SeedSet:
-    """Accumulates seeds, keyed so that spelling variants merge into one person."""
+    """Validate detected names and pass accepted observations to the merger."""
 
     def __init__(self, min_token_len: int):
-        self._by_key: dict[tuple[str, ...], Entity] = {}
+        self._merger = PersonMerger()
         self._min_len = min_token_len
 
     def add(self, raw: str, role: str | None, allow_single: bool = False,
@@ -180,11 +177,11 @@ class SeedSet:
         `given_name` lets a single listed first name through even when it is a common
         word ("Luca", "Paolo"): a salutation or a kinship cue has said it is a person.
         Such a seed folds into the one full name it belongs to, if there is one, and
-        is propagated only by `core`'s case-sensitive given-name pass.
+        is propagated only by `people`'s case-sensitive given-name pass.
         """
         name = _clean(raw)
         if trusted and name:
-            return self._register(name, role, source, trusted=True)
+            return self._merger.add(name, role, source, trusted=True)
         name = _truncate_at_heading(name)
         toks = [t for t in re.split(r"\s+", name) if t]
         if not ((1 if allow_single else 2) <= len(toks) <= 4):
@@ -203,7 +200,7 @@ class SeedSet:
             return None                      # a region, not a person ("figlia Emilia" is one)
         if toks[0].lower() in P.FRAGMENT_HEAD or toks[-1].lower() in P.FRAGMENT_TAIL:
             return None                      # a slice of a longer name, not a name
-        if any(t.strip("_0123456789") in RESERVED for t in toks):
+        if any(t.strip("_0123456789") in RESERVED or re.sub(r"_[A-Z]+$", "", t) in RESERVED for t in toks):
             return None                      # our own output, not a person
         distinctive = rare_tokens(name, self._min_len)
         # A model can emit a one-character fragment with very high confidence (XLM-R
@@ -216,65 +213,13 @@ class SeedSet:
             return None
         if require_distinctive and not distinctive:
             return None                      # nothing distinctive to key on
-        return self._register(name, role, source)
-
-    def _register(self, name: str, role: str | None, source: str,
-                  trusted: bool = False) -> Entity:
-        entity = Entity(display=name, role=role or "Nominativo")
-        entity.sources.add(source)
-        existing = self._by_key.get(entity.key)
-        if existing is None:
-            entity.variants.add(name)
-            self._by_key[entity.key] = entity
-            return entity
-        existing.variants.add(name)
-        existing.sources.add(source)
-        if role is not None and (trusted or _ROLE_RANK.get(role, 9) < _ROLE_RANK.get(existing.role, 9)):
-            existing.role = role
-        # A supplied identity stays addressable across changes to spelling order.
-        if trusted or len(name) > len(existing.display):
-            existing.display = name
-        return existing
+        return self._merger.add(name, role, source)
 
     def all(self, people=()) -> list[Entity]:
-        """Every distinct person, with partial-name seeds folded into their full name.
-
-        Detectors disagree about how much of a name they see: "dall'avv. Gallusi Sandro"
-        is caught whole by COUNSEL and its surname alone by COUNSEL_SOLO, and a NER
-        model reading a document will happily report both "Antonio De Luca" and a later
-        bare "De Luca". Keyed on their tokens those are different seeds, so one person
-        would be issued `Difensore_1` where written in full and `Difensore_2` where
-        written short — the exact local inconsistency this library exists to prevent.
-
-        A seed folds into another when its tokens are a strict subset of the other's,
-        which covers a bare surname of either length. Shortest first, so a chain
-        ("Luca" → "De Luca" → "Antonio De Luca") collapses in one pass.
-
-        Ambiguity is left alone deliberately. If "De Luca" could belong to either
-        "Antonio De Luca" or "Maria De Luca" there is no evidence here to choose, and
-        guessing would attribute one person's words to another; two tags is the honest
-        answer. Nesting is not ambiguity, so only the *smallest* candidates compete.
-
-        Folding happens here rather than in `add` so it cannot depend on which detector
-        ran first.
-        """
-        # Trusted review names take part in the same identity resolution.
+        """Link accepted seeds and trusted reviewer names into local identities."""
         for surface, role in people:
             self.add(normalize_quotes(surface), role, source="user", trusted=True)
-        for key in sorted(self._by_key, key=len):
-            seed = self._by_key.get(key)
-            if seed is None:
-                continue
-            tokens = set(key)
-            hosts = [s for k, s in self._by_key.items() if tokens < set(k)]
-            if not hosts:
-                continue
-            shortest = min(len(s.key) for s in hosts)
-            finalists = [s for s in hosts if len(s.key) == shortest]
-            if len(finalists) == 1:
-                finalists[0].variants |= seed.variants
-                del self._by_key[key]
-        return list(self._by_key.values())
+        return self._merger.resolve()
 
 
 def _party_role(block_start_text: str) -> str:
@@ -302,6 +247,7 @@ _SIMPLE_ANCHORS = (
     ("TITOLO", "Nominativo"),
     ("BIOGRAFICO", "Nominativo"),
     ("PKI_FIRMA", "Nominativo"),
+    ("NOTAIO_CAMPO", "Nominativo"),
     ("PARTY_ROLE", "Ricorrente"),
     ("QUALIFICA", "Nominativo"),
     ("PROPOSTO_DA", "Ricorrente"),
@@ -418,9 +364,16 @@ def _first_name_candidates(text: str) -> list[str]:
     common = common_words()
     found: list[str] = []
     seen: set[tuple[int, int]] = set()
+    form_spans = [(m.start(), m.end()) for m in P.FORM_NAME_FIELDS.finditer(text)]
 
     def add(start: int, end: int) -> None:
         span = (tokens[start].start(), tokens[end].end())
+        # A form label on the next line is not the person's surname:
+        # "NOME\nMARIO\nCOGNOME\nROSSI".
+        if (any(token.group().casefold() in {"nome", "cognome"}
+                for token in tokens[start:end + 1])
+                and any(start < span[1] and span[0] < end for start, end in form_spans)):
+            return
         if _in_organisation(text, span[0], span[1]):
             return
         if P.NAMED_PLACE_BEFORE.search(text, max(0, span[0] - 40), span[0]):
@@ -485,6 +438,7 @@ def _first_name_candidates(text: str) -> list[str]:
 def collect_seeds(text: str, cfg, *, mentions=()) -> SeedSet:
     """Collect detector and NER evidence once, before resolving person identities."""
     seeds = SeedSet(cfg.min_token_len)
+    form_spans = [(m.start(), m.end()) for m in P.FORM_NAME_FIELDS.finditer(text)]
 
     for attr, role in _SIMPLE_ANCHORS:
         for m in getattr(P, attr).finditer(text):
@@ -493,6 +447,11 @@ def collect_seeds(text: str, cfg, *, mentions=()) -> SeedSet:
             start, end = m.span(1)
             if attr in _WRAPPING_ANCHORS:
                 start, end = _one_name(text, start, end, before=_WRAPPING_ANCHORS[attr])
+            # A role heading may capture "Nome Fulvio" as a full name. In a
+            # paired field that is a label plus a value, not another person.
+            if (re.search(r"(?i:\b(?:nome|cognome)\b)", text[start:end])
+                    and any(a < end and start < b for a, b in form_spans)):
+                continue
             seeds.add(text[start:end], role, require_distinctive=False,
                       source=f"regex:{attr.lower()}")
 
@@ -547,6 +506,13 @@ def collect_seeds(text: str, cfg, *, mentions=()) -> SeedSet:
                 continue
             seeds.add(name, "Nominativo", allow_single=True, require_distinctive=False,
                       given_name=listed, source=f"regex:{attr.lower()}")
+
+    # Two explicitly paired form fields identify one person even when the name
+    # and surname are not adjacent in the extracted text.
+    for m in P.FORM_NAME_FIELDS.finditer(text):
+        if not P.ORG_SUFFIX_AFTER.match(text, m.end("surname")):
+            seeds.add(f'{m.group("given")} {m.group("surname")}', "Nominativo",
+                      require_distinctive=False, source="regex:form_name_fields")
 
     # A first-name list cheaply finds people whom legal layout does not announce. It is
     # deliberately weaker than context or NER: only a complete adjacent name is added,
