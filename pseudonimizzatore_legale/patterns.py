@@ -1026,4 +1026,4 @@ ALLCAPS_NAME = re.compile(
 SOCIETA = re.compile(
     rf"(?<![\p{{L}}])((?:{NAME_TOKEN}|d(?:i|el|ella|ei|egli|elle)|e|&)"
     rf"(?:{SEP}(?:{NAME_TOKEN}|d(?:i|el|ella|ei|egli|elle)|e|&)){{0,6}}"
-    rf"{SEP}(?i:{COMPANY_SUFFIX}))(?![\p{{L}}])")
+    rf"{SEP_NL1}(?i:{COMPANY_SUFFIX}))(?![\p{{L}}])")

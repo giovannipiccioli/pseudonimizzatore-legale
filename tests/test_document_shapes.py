@@ -79,14 +79,14 @@ CASES = [
     pytest.param(
         "STUDIO LEGALE SCARDAMAGLIA\nVia Santo Stefano 38 – 40125 Bologna\n"
         "tel. 051 2961847",
-        ["40125 Bologna"], ["Via Santo Stefano 38"], id="01-letterhead"),
+        [], ["Via Santo Stefano 38", "Bologna"], id="01-letterhead"),
     pytest.param(
         "Cordiali saluti\n\nAvv. Marco Ferretti\nSTUDIO LEGALE FERRETTI\n"
         "Via Altinate 64 - 35121 Padova\nTel. 049 660 2231",
         [], ["Via Altinate 64"], id="22-signature-block"),
     pytest.param(
         "Spett.le\nSig. Remo Tagliaferri\nVia Lorenteggio, 157\n20146 MILANO\n\nOGGETTO:",
-        ["20146 MILANO"], ["Via Lorenteggio, 157"], id="12-addressee-block-cap-next-line"),
+        [], ["Via Lorenteggio, 157", "MILANO"], id="12-addressee-block-cap-next-line"),
     pytest.param(
         "Kretschmer Sabine\nLeopoldstraße 112\n80802 München",
         [], ["Leopoldstraße 112"], id="25-foreign-address-line"),
@@ -165,7 +165,7 @@ CASES = [
     pytest.param(
         "Egr. Avv. Paolo Gennari\nVia Roma 9\n37045 Legnago (VR)\n\nCaro Paolo,\n\nti scrivo"
         " in merito.\n\nUn caro saluto,\nLuca\n\nAvv. Luca Veronesi",
-        ["Legnago"], ["Paolo", "Luca"], id="13-salutation-and-signature"),
+        [], ["Paolo", "Luca", "Legnago"], id="13-salutation-and-signature"),
     pytest.param(
         "Il ricorrente vive con la moglie e il figlio minore Tommaso. Allega gli estratti "
         "del conto cointestato con suo marito Jacopo; my brother Jens and I inherited.",

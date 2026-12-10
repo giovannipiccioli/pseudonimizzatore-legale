@@ -81,7 +81,7 @@ The default policy redacts detected people across legal document types.
 |---|---|
 | parties, counsel, and private natural persons | replace |
 | tax IDs, email/PEC, IBAN and account numbers, phone, payment-card numbers, plates, identity documents and passports, professional register numbers, birth dates | replace |
-| residential, elective-domicile, studio and property addresses after their cue, and the address lines of letterheads, signatures and addressee blocks | replace |
+| residential, elective-domicile, studio and property addresses after their cue, and the address lines of letterheads, signatures and addressee blocks, including a following recognized city | replace |
 | birthplace and residence towns (`nato a Stia`), checked against ISTAT's comuni | replace |
 | judges and public prosecutors | replace. For published judgments, set `keep_roles=("giudice",)` |
 | public bodies, institutions, their office mailboxes and address blocks, and other place names | keep |

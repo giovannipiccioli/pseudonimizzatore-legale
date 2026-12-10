@@ -167,7 +167,8 @@ be supplied as metadata.
 `keep_case_numbers=False` removes the citation keep decision. Public institutions,
 in the plural as well (`le Regioni`, `le Province`), and regions or the parts of their names
 (`Alto Adige`, `Friuli`) are rejected as person/company candidates. A place is proposed only in a biographic
-slot ("nato a Stia", "residente a Pratovecchio") and only if ISTAT lists it as a comune, current or suppressed, or, for a
+slot ("nato a Stia", "residente a Pratovecchio"), or immediately after a private address,
+and only if ISTAT lists it as a comune, current or suppressed, or, for a
 birthplace, when its country follows in brackets (`nato a Wenzhou (Repubblica Popolare
 Cinese)`); a court seat or any other mention of a town is never a candidate.
 

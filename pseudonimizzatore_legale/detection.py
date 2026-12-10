@@ -96,6 +96,36 @@ _ADDRESS_RULES = (
 )
 
 
+_ADDRESS_CITY_AFTER = re.compile(
+    r"(?:[^\S\r\n]*[,–-][^\S\r\n]*(?:\d{5}[^\S\r\n]+)?"
+    r"|[^\S\r\n]+\d{5}[^\S\r\n]+"
+    r"|[^\S\r\n]*\r?\n[^\S\r\n]*\d{5}[^\S\r\n]+)"
+    r"(\p{Lu}[\p{L}'’\-]*(?:[^\S\r\n]+[\p{L}'’\-]+){0,4})")
+_ADDRESS_CITY_AFTER_CAP = re.compile(
+    r"[^\S\r\n]+(\p{Lu}[\p{L}'’\-]*(?:[^\S\r\n]+[\p{L}'’\-]+){0,4})")
+
+
+def _propose_address_city(text: str, end: int, address: str, out: list[Candidate]) -> None:
+    """Propose an ISTAT city immediately following an accepted private address."""
+    suffix = text[end:]
+    match = _ADDRESS_CITY_AFTER.match(suffix)
+    if not match and re.search(r"\d{5}$", address):
+        match = _ADDRESS_CITY_AFTER_CAP.match(suffix)
+    if not match:
+        return
+    city = match.group(1)
+    words = list(re.finditer(r"\S+", city))
+    length = next((word.end() for word in reversed(words)
+                   if seeds_mod.place_key(city[:word.end()]) in seeds_mod.comuni()), None)
+    if length is not None:
+        start = end + match.start(1)
+        out.append(make_candidate(
+            text, start, start + length, kind="PLACE", source="regex:address_city",
+            priority=PRI_ADDRESS, role="Luogo", label="Luogo", value=city[:length],
+            reason="city following a private address",
+        ))
+
+
 def _propose_addresses(text: str, out: list[Candidate]) -> None:
     for pattern, source, reason in _ADDRESS_RULES:
         for match in pattern.finditer(text):
@@ -139,6 +169,7 @@ def _propose_addresses(text: str, out: list[Candidate]) -> None:
                 value=re.sub(r"\s+", " ", match.group(1)).strip(),
                 reason=reason,
             ))
+            _propose_address_city(text, end, match.group(1), out)
 
 
 def _propose_places(text: str, out: list[Candidate]) -> None:
